@@ -1,0 +1,50 @@
+{
+  "created_at_utc": "2026-12-30T13:47:44.576570+00:00",
+  "raw_file": "data/raw/openalex_dissertations_zh_2010_2025.json",
+  "license": "CC0 (OpenAlex metadata)",
+  "filter": "type:dissertation,language:zh,publication_year:2010-2025,primary_location.source.country_code:cn",
+  "rules": [
+    "来源名称属于机构知识库或机构开放仓储",
+    "原始标题至少包含 6 个汉字",
+    "NFKC 规范化并仅保留字母、数字和汉字后去重"
+  ],
+  "raw_count": 2762,
+  "retained_count": 497,
+  "excluded": {
+    "non_institutional_source": 102,
+    "too_few_cjk": 2162,
+    "duplicate_normalized": 1
+  },
+  "duplicates": [
+    {
+      "retained": "https://openalex.org/W7206572400",
+      "removed": "https://openalex.org/W7207156743",
+      "title": "霸王ZxHKT1，2转运蛋白的功能验证"
+    }
+  ],
+  "by_year": {
+    "2010": 32,
+    "2011": 34,
+    "2012": 31,
+    "2013": 43,
+    "2014": 52,
+    "2015": 65,
+    "2016": 65,
+    "2017": 51,
+    "2018": 40,
+    "2019": 39,
+    "2020": 28,
+    "2021": 14,
+    "2023": 1,
+    "2024": 2
+  },
+  "by_source": {
+    "Lanzhou University Institutional Repository": 336,
+    "Research Center for Eco-Environmental Sciences OpenIR (Chinese Academy of Sciences)": 89,
+    "Institutional Repository of Institute of Psychology, Chinese Academy of Sciences (Institute of Psychology, Chinese Academy of Sciences)": 55,
+    "Institutional knowledge base (Institute of Bioenergy and Bioprocess Technology, Chinese Academy of Sciences)": 7,
+    "Institutional Repository of Xi'an Institute of Optics and Fine Mechanics, Chinese Academy of Sciences (Xian Institute of Optics and Precision Mechanics)": 5,
+    "SIA OpenIR (Chinese Academy of Sciences)": 4,
+    "Institutional Repository of Institute for the History of Natural Sciences, Chinese Academy of Sciences (Institute for History of Natural Sciences)": 1
+  }
+}

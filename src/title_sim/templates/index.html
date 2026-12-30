@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="标题相似度检测与聚类：中文论文标题的余弦相似度、编辑距离与 K-means 探索工具。">
+  <title>题名图谱 · 标题相似度检测与聚类</title>
+  <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="paper-grain" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="题名图谱首页">
+      <span class="brand-mark">题</span>
+      <span><strong>题名图谱</strong><small>TITLE ATLAS / 课程设计</small></span>
+    </a>
+    <div class="header-meta">
+      <span class="status-dot" id="healthDot"></span>
+      <span id="healthText">正在连接模型</span>
+      <span class="version-chip">{{ model_version }}</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-copy reveal">
+        <p class="eyebrow"><span>01</span> 智能系统开发综合训练 · NLP</p>
+        <h1 id="heroTitle">从一条标题，<br><em>看见研究的坐标。</em></h1>
+        <p class="hero-lead">在同一套中文标题语料上，比较词项重合与字符顺序的两种判断，再用无监督学习寻找主题聚集的痕迹。</p>
+      </div>
+      <div class="hero-index reveal delay-1" aria-label="模型数据概览">
+        <div class="index-rule"><span>ATLAS INDEX</span><span>离线拟合 · 在线推理</span></div>
+        <dl class="index-numbers">
+          <div><dt id="statTitles">—</dt><dd>条真实中文标题</dd></div>
+          <div><dt id="statPairs">—</dt><dd>组无序标题对</dd></div>
+          <div><dt id="statClusters">—</dt><dd>个 K-means 主题簇</dd></div>
+        </dl>
+        <p class="index-foot">词级 TF-IDF <span>×</span> 余弦相似度 <span>×</span> 编辑距离 <span>×</span> K-means</p>
+      </div>
+    </section>
+
+    <nav class="mode-nav reveal delay-2" aria-label="功能选择" role="tablist">
+      <button class="mode-tab active" id="tab-compare" data-tab="compare" role="tab" aria-selected="true" aria-controls="panel-compare"><span>01</span>双题比较</button>
+      <button class="mode-tab" id="tab-search" data-tab="search" role="tab" aria-selected="false" aria-controls="panel-search"><span>02</span>相似检索</button>
+      <button class="mode-tab" id="tab-cluster" data-tab="cluster" role="tab" aria-selected="false" aria-controls="panel-cluster"><span>03</span>聚类图谱</button>
+    </nav>
+
+    <section class="workspace reveal delay-3" id="panel-compare" role="tabpanel" aria-labelledby="tab-compare">
+      <div class="section-heading">
+        <div><p class="kicker">PAIRWISE READING</p><h2>两条标题，两种距离</h2></div>
+        <button class="text-button" type="button" id="compareExample">填入示例 <span>↗</span></button>
+      </div>
+      <form class="compare-form" id="compareForm" novalidate>
+        <label class="title-field"><span class="field-index">A</span><span class="sr-only">标题 A</span><textarea id="titleA" rows="2" maxlength="200" placeholder="输入第一条论文标题"></textarea></label>
+        <div class="versus" aria-hidden="true">VS</div>
+        <label class="title-field"><span class="field-index">B</span><span class="sr-only">标题 B</span><textarea id="titleB" rows="2" maxlength="200" placeholder="输入第二条论文标题"></textarea></label>
+        <button class="primary-button" type="submit" id="compareSubmit"><span>计算相似度</span><b>→</b></button>
+      </form>
+      <p class="form-error" id="compareError" role="alert"></p>
+      <div class="result-empty" id="compareEmpty"><div class="compass"><i></i></div><p>输入两条标题，查看它们在两种度量下的位置。</p><small>余弦关注词项与权重 · 编辑距离关注字符的增删改</small></div>
+      <div class="compare-result" id="compareResult" hidden>
+        <div class="chart-card"><div class="chart-caption"><span>SCORE MAP</span><small>分数范围 0—1，越接近 1 越相似</small></div><div id="compareChart" class="chart chart-compare" role="img" aria-label="两种相似度分数图"></div></div>
+        <div class="metric-notes">
+          <article class="metric-note cosine-note"><div class="metric-top"><span class="metric-symbol">∠</span><div><h3>余弦相似度</h3><p>TF-IDF 向量夹角</p></div><span class="level-badge" id="cosineLevel">—</span></div><p class="metric-explain" id="cosineExplain"></p><div class="token-block"><strong>A</strong><div class="token-list" id="tokensA"></div></div><div class="token-block"><strong>B</strong><div class="token-list" id="tokensB"></div></div><p class="warning-line" id="compareWarning" hidden></p></article>
+          <article class="metric-note edit-note"><div class="metric-top"><span class="metric-symbol">↔</span><div><h3>编辑距离相似度</h3><p>字符级 Levenshtein</p></div><span class="level-badge" id="editLevel">—</span></div><p class="metric-explain" id="editExplain"></p><div class="formula"><span>归一化公式</span><code>1 − 距离 ÷ 最长标题长度</code></div><div class="deduction" id="editFormula"></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="workspace" id="panel-search" role="tabpanel" aria-labelledby="tab-search" hidden>
+      <div class="section-heading"><div><p class="kicker">NEAREST NEIGHBORS</p><h2>沿着一条标题，找到相近的研究</h2></div><button class="text-button" type="button" id="searchExample">填入示例 <span>↗</span></button></div>
+      <form class="search-form" id="searchForm" novalidate>
+        <label class="search-field"><span class="sr-only">要检索的标题</span><span class="search-icon">⌕</span><textarea id="searchTitle" rows="1" maxlength="200" placeholder="输入一条中文论文标题"></textarea></label>
+        <label class="count-select"><span>返回</span><select id="topK" aria-label="返回结果数量"><option value="5">5 条</option><option value="10" selected>10 条</option><option value="15">15 条</option><option value="20">20 条</option></select></label>
+        <button class="primary-button" type="submit" id="searchSubmit"><span>查找相近标题</span><b>→</b></button>
+      </form>
+      <p class="form-error" id="searchError" role="alert"></p>
+      <div class="result-empty" id="searchEmpty"><div class="orbit"><i></i><i></i></div><p>输入标题或研究主题，看看语料中离它最近的邻居。</p><small>余弦有效时按余弦分数排序，否则按编辑距离相似度排序</small></div>
+      <div class="search-result" id="searchResult" hidden>
+        <div class="query-insight">
+          <div><p class="kicker">QUERY SIGNAL</p><h3 id="searchHeadline">查询标题的向量坐标</h3><p id="searchSummary"></p><div class="query-tags" id="queryTokens"></div></div>
+          <div class="cluster-stamp" id="clusterStamp"><small>最接近的簇</small><strong id="queryCluster">—</strong><div id="queryClusterTerms"></div></div>
+        </div>
+        <p class="warning-line" id="searchWarning" hidden></p>
+        <div class="chart-card"><div class="chart-caption"><span>TOP MATCHES</span><small id="searchChartNote">两种度量分数的相对位置</small></div><div id="searchChart" class="chart chart-search" role="img" aria-label="最相近标题条形图"></div></div>
+        <div class="result-list-head"><span>排名 / 标题</span><span>两种分数</span></div>
+        <ol class="neighbor-list" id="neighborList"></ol>
+      </div>
+    </section>
+
+    <section class="workspace" id="panel-cluster" role="tabpanel" aria-labelledby="tab-cluster" hidden>
+      <div class="section-heading"><div><p class="kicker">UNSUPERVISED LANDSCAPE</p><h2>K-means 把标题分成了什么？</h2></div><span class="method-chip">无监督聚类 · K = <b id="clusterK">—</b></span></div>
+      <div class="cluster-note"><p id="clusterNarrative">正在读取离线聚类结果…</p><span class="silhouette-chip">轮廓系数 <b id="silhouetteValue">—</b></span></div>
+      <div class="cluster-layout">
+        <div class="chart-card cluster-map-card"><div class="chart-caption"><span>SVD PROJECTION · DISPLAY ONLY</span><small>二维降维仅用于观察，聚类在原始 TF-IDF 向量上进行</small></div><div id="clusterChart" class="chart chart-cluster" role="img" aria-label="K-means 聚类二维散点图"></div></div>
+        <aside class="cluster-side"><div class="side-title"><span>CLUSTER INDEX</span><small id="svdVariance"></small></div><div id="clusterCards" class="cluster-cards"></div></aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><span>题名图谱 · 标题相似度检测与聚类</span><span>Flask API <i></i> ECharts 5 <i></i> TF-IDF · Levenshtein · K-means</span></footer>
+  <script src="{{ url_for('static', filename='vendor/echarts.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

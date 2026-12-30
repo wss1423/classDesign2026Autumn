@@ -1,0 +1,236 @@
+{
+  "model_version": "v1",
+  "created_at_utc": "2026-12-30T13:48:46.369702+00:00",
+  "title_count": 497,
+  "pair_count": 123256,
+  "task": "unsupervised_title_similarity_and_clustering",
+  "preprocessing": {
+    "tfidf_document": "jieba tokens after NFKC/casefold and stopword removal, joined by spaces",
+    "edit_text": "NFKC, casefold, keep alphanumeric characters only",
+    "stopword_count": 814,
+    "empty_token_documents": 0
+  },
+  "tfidf": {
+    "vocabulary_size": 2114,
+    "nnz": 3422,
+    "density": 0.00325701,
+    "ngram_range": [
+      1,
+      1
+    ],
+    "norm": "l2"
+  },
+  "clustering": {
+    "algorithm": "KMeans (unsupervised)",
+    "k": 7,
+    "inertia": 479.846784,
+    "silhouette_euclidean": 0.007007,
+    "selection": "K in 4..10, highest silhouette subject to minimum cluster size",
+    "minimum_cluster_size": 9,
+    "seed": 42,
+    "n_init": 20,
+    "candidate_metrics": [
+      {
+        "k": 2,
+        "inertia": 490.348891,
+        "silhouette": 0.004184,
+        "min_cluster_size": 33,
+        "fit_ms": 1589.5
+      },
+      {
+        "k": 3,
+        "inertia": 487.624371,
+        "silhouette": 0.004953,
+        "min_cluster_size": 16,
+        "fit_ms": 159.3
+      },
+      {
+        "k": 4,
+        "inertia": 485.613983,
+        "silhouette": 0.006474,
+        "min_cluster_size": 7,
+        "fit_ms": 164.1
+      },
+      {
+        "k": 5,
+        "inertia": 484.21839,
+        "silhouette": 0.005411,
+        "min_cluster_size": 15,
+        "fit_ms": 195.4
+      },
+      {
+        "k": 6,
+        "inertia": 481.009311,
+        "silhouette": 0.007499,
+        "min_cluster_size": 7,
+        "fit_ms": 218.3
+      },
+      {
+        "k": 7,
+        "inertia": 479.846784,
+        "silhouette": 0.007007,
+        "min_cluster_size": 12,
+        "fit_ms": 251.9
+      },
+      {
+        "k": 8,
+        "inertia": 477.414527,
+        "silhouette": 0.00787,
+        "min_cluster_size": 5,
+        "fit_ms": 285.9
+      },
+      {
+        "k": 9,
+        "inertia": 475.122747,
+        "silhouette": 0.008831,
+        "min_cluster_size": 3,
+        "fit_ms": 300.1
+      },
+      {
+        "k": 10,
+        "inertia": 474.13318,
+        "silhouette": 0.009336,
+        "min_cluster_size": 7,
+        "fit_ms": 322.3
+      }
+    ],
+    "cluster_sizes": {
+      "0": 333,
+      "1": 39,
+      "2": 12,
+      "3": 28,
+      "4": 29,
+      "5": 21,
+      "6": 35
+    },
+    "cluster_top_terms": {
+      "0": [
+        "美国",
+        "中国",
+        "政策",
+        "汉语",
+        "理论",
+        "甘肃省",
+        "世纪",
+        "行为",
+        "新",
+        "电影",
+        "设计",
+        "年代"
+      ],
+      "1": [
+        "氧化",
+        "反应",
+        "过程",
+        "催化",
+        "催化剂",
+        "选择性",
+        "cu",
+        "烯烃",
+        "ce",
+        "mcm",
+        "合成",
+        "偶联"
+      ],
+      "2": [
+        "岁",
+        "儿童",
+        "发展",
+        "调查",
+        "智力",
+        "死亡",
+        "兰州市",
+        "永靖县",
+        "水平",
+        "婚检",
+        "以下",
+        "注意"
+      ],
+      "3": [
+        "表达",
+        "意义",
+        "α",
+        "细胞",
+        "前列腺癌",
+        "慢性",
+        "β",
+        "临床",
+        "应激",
+        "组织",
+        "ar",
+        "自噬"
+      ],
+      "4": [
+        "合成",
+        "取代",
+        "衍生物",
+        "全",
+        "吡啶",
+        "催化",
+        "三唑",
+        "铜",
+        "产物",
+        "天然",
+        "骨架",
+        "咪唑"
+      ],
+      "5": [
+        "我国",
+        "评价",
+        "健康",
+        "风险",
+        "分布",
+        "饮用水",
+        "苯甲",
+        "区域",
+        "决策",
+        "模拟",
+        "氯",
+        "消毒"
+      ],
+      "6": [
+        "变化",
+        "特征",
+        "功能",
+        "时空",
+        "欧亚大陆",
+        "流域",
+        "微生物",
+        "土壤",
+        "青藏高原",
+        "呼吸",
+        "拟南芥",
+        "全球"
+      ]
+    }
+  },
+  "score_thresholds": {
+    "cosine": {
+      "high_min": 0.113759,
+      "medium_min": 0.062296
+    },
+    "edit": {
+      "high_min": 0.217391,
+      "medium_min": 0.166667
+    }
+  },
+  "score_bands": {
+    "high": "score >= high_min (top 1% of corpus pairs)",
+    "medium": "medium_min <= score < high_min (top 2.5% threshold)",
+    "low": "score below medium_min"
+  },
+  "projection": {
+    "method": "TruncatedSVD",
+    "components": 2,
+    "explained_variance_ratio": [
+      0.00790267,
+      0.00724752
+    ],
+    "note": "For display only; clustering uses the original TF-IDF vectors."
+  },
+  "optimized_similarity_ms": {
+    "cosine": 2.1,
+    "edit": 107.0,
+    "total_training_pipeline": 4410.6
+  }
+}

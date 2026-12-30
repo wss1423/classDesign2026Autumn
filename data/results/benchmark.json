@@ -1,0 +1,61 @@
+{
+  "title_count": 497,
+  "pair_count": 123256,
+  "vector_dimensions": 2114,
+  "baseline_note": "Readable Python scalar loops; one full timing run.",
+  "optimized_note": "Sparse matrix product and RapidFuzz bit-parallel edit distance; median of 5 runs.",
+  "baseline": {
+    "cosine_ms": 31990.883,
+    "edit_ms": 8006.957,
+    "total_ms": 39997.841
+  },
+  "optimized": {
+    "cosine_ms": 2.1,
+    "edit_ms": 94.274,
+    "total_ms": 95.924,
+    "runs": [
+      {
+        "repeat": 1,
+        "cosine_ms": 1.97,
+        "edit_ms": 85.499,
+        "total_ms": 87.468
+      },
+      {
+        "repeat": 2,
+        "cosine_ms": 1.649,
+        "edit_ms": 94.274,
+        "total_ms": 95.924
+      },
+      {
+        "repeat": 3,
+        "cosine_ms": 2.1,
+        "edit_ms": 152.037,
+        "total_ms": 154.137
+      },
+      {
+        "repeat": 4,
+        "cosine_ms": 5.941,
+        "edit_ms": 113.024,
+        "total_ms": 118.965
+      },
+      {
+        "repeat": 5,
+        "cosine_ms": 2.207,
+        "edit_ms": 86.441,
+        "total_ms": 88.648
+      }
+    ]
+  },
+  "speedup": {
+    "cosine": 15233.8,
+    "edit": 84.9,
+    "total": 417.0
+  },
+  "correctness": {
+    "max_abs_cosine_difference": 2.220446049250313e-16,
+    "edit_distance_mismatch_count": 0,
+    "max_abs_edit_similarity_difference": 0.0,
+    "passed": true
+  },
+  "scope_note": "Only pairwise scoring stages are timed. Data loading, preprocessing and one shared TF-IDF fit are outside both timings."
+}

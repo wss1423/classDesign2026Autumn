@@ -1,0 +1,312 @@
+{
+  "dataset": {
+    "titles": 497,
+    "pairs": 123256,
+    "years": [
+      2010,
+      2024
+    ],
+    "title_length_median": 20.0,
+    "title_length_min": 9,
+    "title_length_max": 60
+  },
+  "similarity": {
+    "cosine": {
+      "mean": 0.003417,
+      "std": 0.02332,
+      "min": 0.0,
+      "p50": 0.0,
+      "p95": 0.0,
+      "p99": 0.113759,
+      "max": 0.726664,
+      "zero_count": 119521,
+      "positive_count": 3735
+    },
+    "edit_similarity": {
+      "mean": 0.037092,
+      "std": 0.051045,
+      "min": 0.0,
+      "p50": 0.02381,
+      "p95": 0.130435,
+      "p99": 0.217391,
+      "max": 0.909091,
+      "zero_count": 59946,
+      "positive_count": 63310
+    },
+    "edit_distance": {
+      "mean": 25.605082,
+      "std": 8.172109,
+      "min": 2.0,
+      "p50": 24.0,
+      "p95": 40.0,
+      "p99": 54.0,
+      "max": 60.0,
+      "zero_count": 0,
+      "positive_count": 123256
+    },
+    "spearman_rho": 0.155789
+  },
+  "levels": {
+    "cosine_thresholds": {
+      "high_min": 0.113759,
+      "medium_min": 0.062296
+    },
+    "edit_thresholds": {
+      "high_min": 0.217391,
+      "medium_min": 0.166667
+    }
+  },
+  "clustering": {
+    "algorithm": "KMeans (unsupervised)",
+    "k": 7,
+    "inertia": 479.846784,
+    "silhouette_euclidean": 0.007007,
+    "selection": "K in 4..10, highest silhouette subject to minimum cluster size",
+    "minimum_cluster_size": 9,
+    "seed": 42,
+    "n_init": 20,
+    "candidate_metrics": [
+      {
+        "k": 2,
+        "inertia": 490.348891,
+        "silhouette": 0.004184,
+        "min_cluster_size": 33,
+        "fit_ms": 1589.5
+      },
+      {
+        "k": 3,
+        "inertia": 487.624371,
+        "silhouette": 0.004953,
+        "min_cluster_size": 16,
+        "fit_ms": 159.3
+      },
+      {
+        "k": 4,
+        "inertia": 485.613983,
+        "silhouette": 0.006474,
+        "min_cluster_size": 7,
+        "fit_ms": 164.1
+      },
+      {
+        "k": 5,
+        "inertia": 484.21839,
+        "silhouette": 0.005411,
+        "min_cluster_size": 15,
+        "fit_ms": 195.4
+      },
+      {
+        "k": 6,
+        "inertia": 481.009311,
+        "silhouette": 0.007499,
+        "min_cluster_size": 7,
+        "fit_ms": 218.3
+      },
+      {
+        "k": 7,
+        "inertia": 479.846784,
+        "silhouette": 0.007007,
+        "min_cluster_size": 12,
+        "fit_ms": 251.9
+      },
+      {
+        "k": 8,
+        "inertia": 477.414527,
+        "silhouette": 0.00787,
+        "min_cluster_size": 5,
+        "fit_ms": 285.9
+      },
+      {
+        "k": 9,
+        "inertia": 475.122747,
+        "silhouette": 0.008831,
+        "min_cluster_size": 3,
+        "fit_ms": 300.1
+      },
+      {
+        "k": 10,
+        "inertia": 474.13318,
+        "silhouette": 0.009336,
+        "min_cluster_size": 7,
+        "fit_ms": 322.3
+      }
+    ],
+    "cluster_sizes": {
+      "0": 333,
+      "1": 39,
+      "2": 12,
+      "3": 28,
+      "4": 29,
+      "5": 21,
+      "6": 35
+    },
+    "cluster_top_terms": {
+      "0": [
+        "美国",
+        "中国",
+        "政策",
+        "汉语",
+        "理论",
+        "甘肃省",
+        "世纪",
+        "行为",
+        "新",
+        "电影",
+        "设计",
+        "年代"
+      ],
+      "1": [
+        "氧化",
+        "反应",
+        "过程",
+        "催化",
+        "催化剂",
+        "选择性",
+        "cu",
+        "烯烃",
+        "ce",
+        "mcm",
+        "合成",
+        "偶联"
+      ],
+      "2": [
+        "岁",
+        "儿童",
+        "发展",
+        "调查",
+        "智力",
+        "死亡",
+        "兰州市",
+        "永靖县",
+        "水平",
+        "婚检",
+        "以下",
+        "注意"
+      ],
+      "3": [
+        "表达",
+        "意义",
+        "α",
+        "细胞",
+        "前列腺癌",
+        "慢性",
+        "β",
+        "临床",
+        "应激",
+        "组织",
+        "ar",
+        "自噬"
+      ],
+      "4": [
+        "合成",
+        "取代",
+        "衍生物",
+        "全",
+        "吡啶",
+        "催化",
+        "三唑",
+        "铜",
+        "产物",
+        "天然",
+        "骨架",
+        "咪唑"
+      ],
+      "5": [
+        "我国",
+        "评价",
+        "健康",
+        "风险",
+        "分布",
+        "饮用水",
+        "苯甲",
+        "区域",
+        "决策",
+        "模拟",
+        "氯",
+        "消毒"
+      ],
+      "6": [
+        "变化",
+        "特征",
+        "功能",
+        "时空",
+        "欧亚大陆",
+        "流域",
+        "微生物",
+        "土壤",
+        "青藏高原",
+        "呼吸",
+        "拟南芥",
+        "全球"
+      ]
+    }
+  },
+  "benchmark": {
+    "title_count": 497,
+    "pair_count": 123256,
+    "vector_dimensions": 2114,
+    "baseline_note": "Readable Python scalar loops; one full timing run.",
+    "optimized_note": "Sparse matrix product and RapidFuzz bit-parallel edit distance; median of 5 runs.",
+    "baseline": {
+      "cosine_ms": 31990.883,
+      "edit_ms": 8006.957,
+      "total_ms": 39997.841
+    },
+    "optimized": {
+      "cosine_ms": 2.1,
+      "edit_ms": 94.274,
+      "total_ms": 95.924,
+      "runs": [
+        {
+          "repeat": 1,
+          "cosine_ms": 1.97,
+          "edit_ms": 85.499,
+          "total_ms": 87.468
+        },
+        {
+          "repeat": 2,
+          "cosine_ms": 1.649,
+          "edit_ms": 94.274,
+          "total_ms": 95.924
+        },
+        {
+          "repeat": 3,
+          "cosine_ms": 2.1,
+          "edit_ms": 152.037,
+          "total_ms": 154.137
+        },
+        {
+          "repeat": 4,
+          "cosine_ms": 5.941,
+          "edit_ms": 113.024,
+          "total_ms": 118.965
+        },
+        {
+          "repeat": 5,
+          "cosine_ms": 2.207,
+          "edit_ms": 86.441,
+          "total_ms": 88.648
+        }
+      ]
+    },
+    "speedup": {
+      "cosine": 15233.8,
+      "edit": 84.9,
+      "total": 417.0
+    },
+    "correctness": {
+      "max_abs_cosine_difference": 2.220446049250313e-16,
+      "edit_distance_mismatch_count": 0,
+      "max_abs_edit_similarity_difference": 0.0,
+      "passed": true
+    },
+    "scope_note": "Only pairwise scoring stages are timed. Data loading, preprocessing and one shared TF-IDF fit are outside both timings."
+  },
+  "figures": [
+    "01_dataset_overview.png",
+    "02_similarity_distributions.png",
+    "03_method_comparison.png",
+    "04_clustering_k_selection.png",
+    "05_clustering_projection.png",
+    "06_benchmark_comparison.png"
+  ]
+}

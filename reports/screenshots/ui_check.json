@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "compare_metric_cards": 2,
+  "search_results": 10,
+  "search_first_title": "1982-2013 年青藏高原土壤呼吸的变化特征",
+  "cluster_cards": 7,
+  "cluster_narrative": "K-means 在 2114 维 TF-IDF 空间中将 497 条标题分为 7 簇。轮廓系数仅 0.0070，说明短标题的簇边界较弱；每簇 12～333 条，结果更适合作为探索性主题概览。",
+  "mobile_horizontal_overflow": false,
+  "browser_issues": [],
+  "screenshots": [
+    "01_home.png",
+    "02_compare.png",
+    "03_search.png",
+    "04_clusters.png",
+    "05_mobile.png"
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "years": [
+    2014,
+    2015,
+    2016,
+    2017
+  ],
+  "title_count": 233,
+  "pair_count": 27028,
+  "by_year": {
+    "2014": 52,
+    "2015": 65,
+    "2016": 65,
+    "2017": 51
+  },
+  "cosine": {
+    "mean": 0.003347,
+    "max": 0.65442,
+    "zero_count": 26239,
+    "positive_count": 789,
+    "p95": 0.0,
+    "p99": 0.111903
+  },
+  "edit_similarity": {
+    "mean": 0.036795,
+    "max": 0.666667,
+    "zero_count": 13209,
+    "positive_count": 13819,
+    "p95": 0.130435,
+    "p99": 0.217391
+  },
+  "edit_distance": {
+    "mean": 25.589,
+    "median": 24.0,
+    "max": 55
+  },
+  "spearman_rho": 0.154957,
+  "note": "publication years 2014-2017, not verified enrollment cohorts"
+}
