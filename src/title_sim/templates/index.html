@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="标题相似度检测与聚类：中文论文标题的余弦相似度、编辑距离与 K-means 探索工具。">
+  <meta name="description" content="中文论文题名的余弦、Levenshtein、Jaccard 相似度与 K-means 聚类。">
   <title>题名图谱 · 标题相似度检测与聚类</title>
   <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
@@ -27,7 +27,7 @@
       <div class="hero-copy reveal">
         <p class="eyebrow"><span>01</span> 智能系统开发综合训练 · NLP</p>
         <h1 id="heroTitle">从一条标题，<br><em>看见研究的坐标。</em></h1>
-        <p class="hero-lead">在同一套中文标题语料上，比较词项重合与字符顺序的两种判断，再用无监督学习寻找主题聚集的痕迹。</p>
+        <p class="hero-lead">从词项、字符改动和相邻字符片段三个角度比较论文题名，再用无监督学习观察主题分布。</p>
       </div>
       <div class="hero-index reveal delay-1" aria-label="模型数据概览">
         <div class="index-rule"><span>ATLAS INDEX</span><span>离线拟合 · 在线推理</span></div>
@@ -36,7 +36,7 @@
           <div><dt id="statPairs">—</dt><dd>组无序标题对</dd></div>
           <div><dt id="statClusters">—</dt><dd>个 K-means 主题簇</dd></div>
         </dl>
-        <p class="index-foot">词级 TF-IDF <span>×</span> 余弦相似度 <span>×</span> 编辑距离 <span>×</span> K-means</p>
+        <p class="index-foot">余弦 <span>·</span> Levenshtein <span>·</span> Jaccard <span>·</span> K-means</p>
       </div>
     </section>
 
@@ -48,7 +48,7 @@
 
     <section class="workspace reveal delay-3" id="panel-compare" role="tabpanel" aria-labelledby="tab-compare">
       <div class="section-heading">
-        <div><p class="kicker">PAIRWISE READING</p><h2>两条标题，两种距离</h2></div>
+        <div><p class="kicker">PAIRWISE READING</p><h2>两条标题，有多相似？</h2></div>
         <button class="text-button" type="button" id="compareExample">填入示例 <span>↗</span></button>
       </div>
       <form class="compare-form" id="compareForm" novalidate>
@@ -58,12 +58,13 @@
         <button class="primary-button" type="submit" id="compareSubmit"><span>计算相似度</span><b>→</b></button>
       </form>
       <p class="form-error" id="compareError" role="alert"></p>
-      <div class="result-empty" id="compareEmpty"><div class="compass"><i></i></div><p>输入两条标题，查看它们在两种度量下的位置。</p><small>余弦关注词项与权重 · 编辑距离关注字符的增删改</small></div>
+      <div class="result-empty" id="compareEmpty"><div class="compass"><i></i></div><p>输入两条标题，比较三种相似度。</p></div>
       <div class="compare-result" id="compareResult" hidden>
-        <div class="chart-card"><div class="chart-caption"><span>SCORE MAP</span><small>分数范围 0—1，越接近 1 越相似</small></div><div id="compareChart" class="chart chart-compare" role="img" aria-label="两种相似度分数图"></div></div>
+        <div class="chart-card"><div class="chart-caption"><span>SCORE MAP</span><small>分数范围 0–1。余弦和编辑分档来自语料分位数。</small></div><div id="compareChart" class="chart chart-compare" role="img" aria-label="三种相似度分数图"></div></div>
         <div class="metric-notes">
           <article class="metric-note cosine-note"><div class="metric-top"><span class="metric-symbol">∠</span><div><h3>余弦相似度</h3><p>TF-IDF 向量夹角</p></div><span class="level-badge" id="cosineLevel">—</span></div><p class="metric-explain" id="cosineExplain"></p><div class="token-block"><strong>A</strong><div class="token-list" id="tokensA"></div></div><div class="token-block"><strong>B</strong><div class="token-list" id="tokensB"></div></div><p class="warning-line" id="compareWarning" hidden></p></article>
           <article class="metric-note edit-note"><div class="metric-top"><span class="metric-symbol">↔</span><div><h3>编辑距离相似度</h3><p>字符级 Levenshtein</p></div><span class="level-badge" id="editLevel">—</span></div><p class="metric-explain" id="editExplain"></p><div class="formula"><span>归一化公式</span><code>1 − 距离 ÷ 最长标题长度</code></div><div class="deduction" id="editFormula"></div></article>
+          <article class="metric-note jaccard-note"><div class="metric-top"><span class="metric-symbol">∩</span><div><h3>Jaccard 相似度</h3><p>相邻两字的重合度</p></div></div><p class="metric-explain" id="jaccardExplain"></p><div class="formula"><span>计算公式</span><code>共有片段数 ÷ 总片段数（去重）</code></div><p class="deduction">片段内保留字符顺序，片段之间按集合比较。</p></article>
         </div>
       </div>
     </section>
@@ -83,8 +84,8 @@
           <div class="cluster-stamp" id="clusterStamp"><small>最接近的簇</small><strong id="queryCluster">—</strong><div id="queryClusterTerms"></div></div>
         </div>
         <p class="warning-line" id="searchWarning" hidden></p>
-        <div class="chart-card"><div class="chart-caption"><span>TOP MATCHES</span><small id="searchChartNote">两种度量分数的相对位置</small></div><div id="searchChart" class="chart chart-search" role="img" aria-label="最相近标题条形图"></div></div>
-        <div class="result-list-head"><span>排名 / 标题</span><span>两种分数</span></div>
+        <div class="chart-card"><div class="chart-caption"><span>TOP MATCHES</span><small id="searchChartNote"></small></div><div id="searchChart" class="chart chart-search" role="img" aria-label="最相近标题条形图"></div></div>
+        <div class="result-list-head"><span>排名 / 标题</span><span>三种分数</span></div>
         <ol class="neighbor-list" id="neighborList"></ol>
       </div>
     </section>
@@ -99,7 +100,7 @@
     </section>
   </main>
 
-  <footer class="site-footer"><span>题名图谱 · 标题相似度检测与聚类</span><span>Flask API <i></i> ECharts 5 <i></i> TF-IDF · Levenshtein · K-means</span></footer>
+  <footer class="site-footer"><span>题名图谱 · 标题相似度检测与聚类</span><span>Flask API <i></i> ECharts 5</span></footer>
   <script src="{{ url_for('static', filename='vendor/echarts.min.js') }}"></script>
   <script src="{{ url_for('static', filename='js/app.js') }}"></script>
 </body>

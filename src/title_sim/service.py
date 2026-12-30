@@ -7,11 +7,12 @@ import time
 from typing import Any
 
 import numpy as np
-from rapidfuzz.distance import Levenshtein
 
 from .artifacts import ModelBundle
 from .preprocess import TextProcessor, normalize_for_edit, tokens_to_document
-from .similarities import edit_similarity_from_distance
+from .similarities import (
+    character_bigrams, edit_similarity_from_distance, jaccard_similarity, levenshtein_distance_fast,
+)
 
 LOGGER = logging.getLogger("title_sim.service")
 
@@ -22,6 +23,7 @@ class TitleService:
         self.processor = TextProcessor(set(bundle.stopwords))
         self.vocabulary = frozenset(bundle.vectorizer.vocabulary_.keys())
         self.edit_texts = [normalize_for_edit(row["raw_title"]) for row in bundle.titles]
+        self.title_bigrams = [character_bigrams(text) for text in self.edit_texts]
 
     def _prepare(self, raw_title: str, request_id: str, label: str) -> dict[str, Any]:
         started = time.perf_counter()
@@ -64,11 +66,14 @@ class TitleService:
         if left["vector"].nnz and right["vector"].nnz:
             cosine = float(left["vector"].multiply(right["vector"]).sum())
             cosine = max(0.0, min(1.0, cosine))
-        edit_distance = int(Levenshtein.distance(left["processed"].normalized_text, right["processed"].normalized_text))
-        edit_similarity = edit_similarity_from_distance(edit_distance, left["processed"].normalized_text, right["processed"].normalized_text)
+        left_text = left["processed"].normalized_text
+        right_text = right["processed"].normalized_text
+        edit_distance = levenshtein_distance_fast(left_text, right_text)
+        edit_similarity = edit_similarity_from_distance(edit_distance, left_text, right_text)
+        jaccard = jaccard_similarity(character_bigrams(left_text), character_bigrams(right_text))
         cosine_warning = None
         if cosine is None:
-            cosine_warning = "至少一条标题的有效词未覆盖当前词表，余弦相似度不可用；编辑距离仍可计算。"
+            cosine_warning = "至少一条标题的有效词未覆盖当前词表。仍可查看编辑距离与 Jaccard 分数。"
         elapsed_ms = round((time.perf_counter() - started) * 1000, 2)
         LOGGER.info(
             "request_id=%s event=compare_done cosine=%s edit_distance=%d edit_similarity=%.4f elapsed_ms=%.2f",
@@ -84,6 +89,7 @@ class TitleService:
             "cosine_warning": cosine_warning,
             "edit_distance": edit_distance,
             "edit_similarity": round(edit_similarity, 6),
+            "jaccard_similarity": round(jaccard, 6),
             "levels": {"cosine": self._level(cosine, "cosine"), "edit": self._level(edit_similarity, "edit")},
             "elapsed_ms": elapsed_ms,
         }
@@ -102,7 +108,7 @@ class TitleService:
         edit_values = np.empty(len(self.bundle.titles), dtype=np.float64)
         edit_distances = np.empty(len(self.bundle.titles), dtype=np.int32)
         for index, candidate in enumerate(self.edit_texts):
-            distance = int(Levenshtein.distance(query_text, candidate))
+            distance = levenshtein_distance_fast(query_text, candidate)
             edit_distances[index] = distance
             edit_values[index] = edit_similarity_from_distance(distance, query_text, candidate)
         if cosine_available:
@@ -112,6 +118,7 @@ class TitleService:
             order = sorted(range(len(self.bundle.titles)), key=lambda i: (-float(edit_values[i]), i))[:top_k]
             ranking_basis = "edit_similarity"
         results = []
+        query_bigrams = character_bigrams(query_text)
         for index in order:
             row = self.bundle.titles[index]
             cosine = float(cosine_values[index]) if cosine_available else None
@@ -120,6 +127,7 @@ class TitleService:
                 "cluster_id": int(row["cluster_id"]),
                 "cosine_similarity": None if cosine is None else round(cosine, 6),
                 "edit_distance": int(edit_distances[index]), "edit_similarity": round(float(edit_values[index]), 6),
+                "jaccard_similarity": round(jaccard_similarity(query_bigrams, self.title_bigrams[index]), 6),
                 "levels": {"cosine": self._level(cosine, "cosine"), "edit": self._level(float(edit_values[index]), "edit")},
             })
         cluster_id = None

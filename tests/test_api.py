@@ -39,6 +39,7 @@ def test_compare_similar_titles(client) -> None:
     assert data["cosine_similarity"] == pytest.approx(0.726664, abs=1e-6)
     assert data["edit_distance"] == 6
     assert data["edit_similarity"] == pytest.approx(0.538462, abs=1e-6)
+    assert data["jaccard_similarity"] == pytest.approx(7 / 17, abs=1e-6)
     assert data["levels"] == {"cosine": "high", "edit": "high"}
     assert data["request_id"]
 
@@ -49,6 +50,7 @@ def test_compare_oov_falls_back_to_edit_distance(client) -> None:
     assert data["cosine_similarity"] is None
     assert data["edit_distance"] == 10
     assert data["edit_similarity"] == 0.0
+    assert data["jaccard_similarity"] == 0.0
     assert data["levels"]["cosine"] == "unavailable"
 
 
@@ -60,6 +62,7 @@ def test_similar_returns_ranked_neighbors_and_cluster(client) -> None:
     assert len(data["results"]) == 3
     assert data["results"][0]["title"] == "1982-2013 年青藏高原土壤呼吸的变化特征"
     assert data["results"][0]["cosine_similarity"] == 1.0
+    assert 0 < data["results"][0]["jaccard_similarity"] <= 1
     scores = [row["cosine_similarity"] for row in data["results"]]
     assert scores == sorted(scores, reverse=True)
 

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -23,16 +24,19 @@ def main() -> int:
         page = browser.new_page(viewport={"width": 1440, "height": 1000}, device_scale_factor=1)
         page.on("pageerror", lambda error: issues.append(f"pageerror: {error}"))
         page.on("console", lambda message: issues.append(f"console: {message.text}") if message.type == "error" else None)
-        page.goto("http://127.0.0.1:5000", wait_until="networkidle")
+        base_url = os.environ.get("TITLE_SIM_URL", "http://127.0.0.1:5000")
+        page.goto(base_url, wait_until="networkidle")
         page.wait_for_function("document.querySelector('#statTitles').textContent.includes('497')")
         page.screenshot(path=OUT / "01_home.png", full_page=True)
 
         page.locator("#compareExample").click()
         page.locator("#compareResult").wait_for(state="visible")
-        page.wait_for_function("document.querySelector('#cosineLevel').textContent === '高度相似'")
+        page.wait_for_function("document.querySelector('#cosineLevel').textContent === '高分区'")
+        assert "0.4118" in page.locator("#jaccardExplain").text_content()
         assert page.locator("#compareChart canvas").count() >= 1
         page.wait_for_timeout(1000)
         compare_cards = page.locator(".metric-note").count()
+        assert compare_cards == 3
         page.screenshot(path=OUT / "02_compare.png", full_page=True)
 
         page.locator("#tab-search").click()
@@ -41,6 +45,7 @@ def main() -> int:
         page.wait_for_function("document.querySelectorAll('#neighborList .neighbor-item').length === 10")
         assert page.locator("#searchChart canvas").count() >= 1
         assert page.locator("#neighborList .neighbor-item").count() == 10
+        assert page.locator("#neighborList .score-pair.jaccard").count() == 10
         page.wait_for_timeout(700)
         first_title = page.locator("#neighborList .neighbor-item h4").first.text_content()
         page.screenshot(path=OUT / "03_search.png", full_page=True)
@@ -54,6 +59,8 @@ def main() -> int:
         page.screenshot(path=OUT / "04_clusters.png", full_page=True)
 
         page.set_viewport_size({"width": 390, "height": 844})
+        page.locator("#tab-search").click()
+        assert not page.evaluate("document.documentElement.scrollWidth > window.innerWidth")
         page.locator("#tab-compare").click()
         page.wait_for_timeout(1100)
         overflow = page.evaluate("document.documentElement.scrollWidth > window.innerWidth")

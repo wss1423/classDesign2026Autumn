@@ -2,7 +2,8 @@
   "use strict";
 
   var palette = ["#d6532f", "#187c74", "#c5973e", "#3d6b9a", "#7c8f4f", "#ad5d78", "#677a80", "#9a6b3f", "#4d6fb3", "#b45f3c"];
-  var levelText = { high: "高度相似", medium: "较相似", low: "一般", unavailable: "不可用" };
+  var levelText = { high: "高分区", medium: "较高分区", low: "常规分区", unavailable: "不可用" };
+  var jaccardColor = "#3d6b9a";
   var state = { info: null, charts: {}, clusterData: null, clusterLoading: false, lastCompare: null };
   var numberFormat = new Intl.NumberFormat("zh-CN");
 
@@ -96,7 +97,7 @@
 
   function gaugeSeries(center, value, color, name, unavailable, compact) {
     return {
-      type: "gauge", center: center, radius: compact ? "49%" : "90%", startAngle: 210, endAngle: -30, min: 0, max: 1, splitNumber: 4,
+      type: "gauge", center: center, radius: compact ? "39%" : "82%", startAngle: 210, endAngle: -30, min: 0, max: 1, splitNumber: 4,
       progress: { show: !unavailable, width: compact ? 9 : 13, roundCap: true, itemStyle: { color: color } },
       axisLine: { roundCap: true, lineStyle: { width: compact ? 9 : 13, color: [[1, "#e4dece"]] } },
       pointer: { show: false }, axisTick: { show: false }, splitLine: { show: false }, axisLabel: { show: false },
@@ -113,8 +114,9 @@
       animationDuration: 650,
       tooltip: { show: false },
       series: [
-        gaugeSeries(["27%", "47%"], data.cosine_similarity, "#d6532f", "余弦相似度", !data.cosine_available, compact),
-        gaugeSeries(["73%", "47%"], data.edit_similarity, "#187c74", "编辑距离相似度", false, compact)
+        gaugeSeries(["17%", "47%"], data.cosine_similarity, "#d6532f", "余弦", !data.cosine_available, compact),
+        gaugeSeries(["50%", "47%"], data.edit_similarity, "#187c74", "编辑相似度", false, compact),
+        gaugeSeries(["83%", "47%"], data.jaccard_similarity, jaccardColor, "Jaccard", false, compact)
       ]
     }, true);
   }
@@ -130,8 +132,9 @@
       ? (cosine === 0 ? "两条标题没有共享当前词表中的有效词，TF-IDF 向量内积为 0。" : "余弦分数为 " + cosine.toFixed(4) + "。它由两条标题保留词的 TF-IDF 权重共同决定，分数越高表示在词项空间中的方向越接近。")
       : "至少一条标题没有命中当前词表，向量长度为零，无法定义余弦分数。";
     byId("editExplain").textContent = "把一条标题变成另一条，需要插入、删除或替换字符的最少次数是 " + data.edit_distance + "。这个分数同时考虑字词顺序与局部改写。";
-    var lengthA = data.title_a.normalized_text.length;
-    var lengthB = data.title_b.normalized_text.length;
+    byId("jaccardExplain").textContent = "Jaccard 分数为 " + fixed(data.jaccard_similarity, 4) + "。先去掉标点和空白，再比较两条标题中相邻字符组成的片段。";
+    var lengthA = Array.from(data.title_a.normalized_text).length;
+    var lengthB = Array.from(data.title_b.normalized_text).length;
     byId("editFormula").textContent = "1 − " + data.edit_distance + " ÷ max(" + lengthA + ", " + lengthB + ") = " + data.edit_similarity.toFixed(4);
     byId("tokensA").innerHTML = tokenMarkup(data.title_a.tokens, data.title_a.removed_stopwords, false);
     byId("tokensB").innerHTML = tokenMarkup(data.title_b.tokens, data.title_b.removed_stopwords, false);
@@ -179,6 +182,7 @@
       series.push({ name: "余弦相似度", type: "bar", barMaxWidth: 9, itemStyle: { color: "#d6532f", borderRadius: [0, 3, 3, 0] }, data: results.map(function (row) { return row.cosine_similarity; }).reverse() });
     }
     series.push({ name: "编辑距离相似度", type: "bar", barMaxWidth: 9, itemStyle: { color: "#187c74", borderRadius: [0, 3, 3, 0] }, data: results.map(function (row) { return row.edit_similarity; }).reverse() });
+    series.push({ name: "Jaccard", type: "bar", barMaxWidth: 9, itemStyle: { color: jaccardColor, borderRadius: [0, 3, 3, 0] }, data: results.map(function (row) { return row.jaccard_similarity; }).reverse() });
     chart.setOption({
       animationDuration: 550,
       legend: { top: 2, right: 6, itemWidth: 11, itemHeight: 7, textStyle: { color: "#53615d", fontSize: 11 } },
@@ -206,12 +210,20 @@
     }
     var warning = byId("searchWarning");
     warning.hidden = !data.warning; warning.textContent = data.warning || "";
-    byId("searchChartNote").textContent = data.cosine_available ? "按余弦分数降序排列，同时展示编辑距离相似度" : "有效词不足，本次仅按编辑距离相似度排序";
+    byId("searchChartNote").textContent = data.cosine_available ? "按余弦分数排序" : "余弦不可用，按编辑相似度排序";
     renderSearchChart(data);
     byId("neighborList").innerHTML = data.results.map(function (row, index) {
-      var cosineText = row.cosine_similarity == null ? "—" : row.cosine_similarity.toFixed(4);
-      var cosineWidth = row.cosine_similarity == null ? 0 : Math.max(0, Math.min(100, row.cosine_similarity * 100));
-      return '<li class="neighbor-item"><span class="neighbor-rank">' + String(index + 1).padStart(2, "0") + '</span><div class="neighbor-main"><h4>' + escapeHtml(row.title) + '</h4><div class="neighbor-meta"><span>' + escapeHtml(row.title_id) + '</span><span>' + row.publication_year + ' 年</span><span>簇 ' + row.cluster_id + '</span><span>' + escapeHtml(levelText[row.levels.cosine] || "—") + ' / ' + escapeHtml(levelText[row.levels.edit] || "—") + '</span></div></div><div class="neighbor-scores"><div class="score-pair"><small>余弦</small><strong>' + cosineText + '</strong><div class="score-bar"><i style="width:' + cosineWidth.toFixed(1) + '%"></i></div></div><div class="score-pair edit"><small>编辑距离相似度</small><strong>' + row.edit_similarity.toFixed(4) + '</strong><div class="score-bar"><i style="width:' + (row.edit_similarity * 100).toFixed(1) + '%"></i></div></div></div></li>';
+      var scoreCards = [
+        ["余弦", row.cosine_similarity, "cosine"], ["编辑相似度", row.edit_similarity, "edit"],
+        ["Jaccard", row.jaccard_similarity, "jaccard"]
+      ].map(function (item) {
+        return '<div class="score-pair ' + item[2] + '"><small>' + item[0] + '</small><strong>' + fixed(item[1], 4) +
+          '</strong><div class="score-bar"><i style="width:' + ((item[1] || 0) * 100).toFixed(1) + '%"></i></div></div>';
+      }).join("");
+      return '<li class="neighbor-item"><span class="neighbor-rank">' + String(index + 1).padStart(2, "0") +
+        '</span><div class="neighbor-main"><h4>' + escapeHtml(row.title) + '</h4><div class="neighbor-meta"><span>' +
+        escapeHtml(row.title_id) + '</span><span>' + row.publication_year + ' 年</span><span>簇 ' + row.cluster_id +
+        '</span></div></div><div class="neighbor-scores">' + scoreCards + '</div></li>';
     }).join("");
     byId("searchResult").dataset.requestId = data.request_id;
   }

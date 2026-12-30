@@ -9,9 +9,11 @@ import pytest
 from title_sim.artifacts import ModelBundle
 from title_sim.preprocess import TextProcessor, normalize_for_edit, tokens_to_document
 from title_sim.similarities import (
+    character_bigrams,
     cosine_dense_naive,
     cosine_matrix_sparse,
     edit_similarity_from_distance,
+    jaccard_similarity,
     levenshtein_distance_fast,
     levenshtein_distance_naive,
 )
@@ -48,6 +50,13 @@ def test_levenshtein_known_cases(left: str, right: str, expected: int) -> None:
 def test_edit_similarity_formula() -> None:
     assert edit_similarity_from_distance(2, "abcd", "ab") == pytest.approx(0.5)
     assert edit_similarity_from_distance(0, "", "") == 1.0
+
+
+def test_character_bigram_jaccard_uses_distinct_adjacent_pairs() -> None:
+    assert character_bigrams("哈哈哈哈") == {"哈哈"}
+    assert jaccard_similarity(character_bigrams("图像分割"), character_bigrams("图像识别")) == pytest.approx(0.2)
+    assert jaccard_similarity(character_bigrams("图"), character_bigrams("图")) == 1.0
+    assert jaccard_similarity(character_bigrams(""), character_bigrams("图")) == 0.0
 
 
 def test_sparse_cosine_matches_scalar_reference() -> None:

@@ -44,6 +44,36 @@ def save(fig, name: str) -> None:
     plt.close(fig)
 
 
+def plot_clustering_comparison() -> None:
+    comparison = json.loads((RESULT_DIR / "clustering_comparison.json").read_text(encoding="utf-8"))
+    expanded = comparison["corpora"]["expanded"]
+    panels = (
+        ("silhouette", "轮廓系数（越高越好）"),
+        ("max_cluster_share", "最大簇占比"),
+        ("davies_bouldin", "Davies–Bouldin 指数（越低越好）"),
+        ("stability_mean_ari", "跨种子平均 ARI（越高越稳定）"),
+    )
+    fig, axes = plt.subplots(2, 2, figsize=(9.5, 6.1), layout="constrained")
+    for ax, (field, label) in zip(axes.flat, panels):
+        style(ax)
+        ax.set_title(label, loc="left", fontsize=12)
+        ax.set_xlabel("K")
+        ax.set_xticks(comparison["protocol"]["k_values"])
+        for representation, name, color in (("word", "词级", PALETTE[0]), ("character", "字符级", PALETTE[1])):
+            model = expanded[representation]
+            xs = [item["k"] for item in model["candidates"]]
+            ys = [item[field] for item in model["candidates"]]
+            ax.plot(xs, ys, marker=".", color=color, label=name)
+            chosen = model["selected"]
+            ax.scatter(chosen["k"], chosen[field], s=58, facecolors=PAPER, edgecolors=color, zorder=4)
+        if field == "max_cluster_share":
+            ax.axhline(comparison["protocol"]["max_cluster_share"], color=SOFT, linestyle="--", linewidth=1)
+            ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1))
+    axes[0, 0].legend(frameon=False)
+    fig.suptitle(f"扩展语料（{expanded['title_count']} 条）上的聚类对照", fontsize=15, fontweight="bold")
+    save(fig, "07_clustering_representation_comparison.png")
+
+
 def main() -> int:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
@@ -52,6 +82,9 @@ def main() -> int:
         "font.family": "Microsoft YaHei", "axes.unicode_minus": False, "text.color": INK,
         "axes.labelcolor": INK, "axes.titlecolor": INK, "figure.facecolor": PAPER,
     })
+    if sys.argv[1:] == ["--clustering-comparison"]:
+        plot_clustering_comparison()
+        return 0
     meta = json.loads((ROOT / "models" / "v1" / "metadata.json").read_text(encoding="utf-8"))
     benchmark = json.loads((RESULT_DIR / "benchmark.json").read_text(encoding="utf-8"))
     with (ROOT / "models" / "v1" / "titles.csv").open(encoding="utf-8-sig", newline="") as handle:

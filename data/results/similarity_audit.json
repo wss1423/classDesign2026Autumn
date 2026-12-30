@@ -1,0 +1,612 @@
+{
+  "pair_count": 123256,
+  "manual_review": {
+    "label_counts": {
+      "related": 14,
+      "different": 44,
+      "close": 3
+    },
+    "stratified_label_counts": {
+      "different": 43,
+      "related": 8,
+      "close": 1
+    },
+    "sampling_seed": 42,
+    "sampled_pairs": [
+      {
+        "pair": [
+          "T0006",
+          "T0103"
+        ],
+        "stratum": "anchor_cosine"
+      },
+      {
+        "pair": [
+          "T0012",
+          "T0210"
+        ],
+        "stratum": "cosine@0.975"
+      },
+      {
+        "pair": [
+          "T0025",
+          "T0046"
+        ],
+        "stratum": "all_at_or_below_95"
+      },
+      {
+        "pair": [
+          "T0038",
+          "T0134"
+        ],
+        "stratum": "edit@0.95"
+      },
+      {
+        "pair": [
+          "T0051",
+          "T0065"
+        ],
+        "stratum": "jaccard@0.99"
+      },
+      {
+        "pair": [
+          "T0053",
+          "T0395"
+        ],
+        "stratum": "cosine@0.99"
+      },
+      {
+        "pair": [
+          "T0054",
+          "T0367"
+        ],
+        "stratum": "edit@0.95"
+      },
+      {
+        "pair": [
+          "T0054",
+          "T0392"
+        ],
+        "stratum": "edit@0.999"
+      },
+      {
+        "pair": [
+          "T0057",
+          "T0189"
+        ],
+        "stratum": "cosine@0.999"
+      },
+      {
+        "pair": [
+          "T0062",
+          "T0296"
+        ],
+        "stratum": "jaccard@0.975"
+      },
+      {
+        "pair": [
+          "T0063",
+          "T0297"
+        ],
+        "stratum": "edit@0.975"
+      },
+      {
+        "pair": [
+          "T0065",
+          "T0085"
+        ],
+        "stratum": "jaccard@0.999"
+      },
+      {
+        "pair": [
+          "T0070",
+          "T0345"
+        ],
+        "stratum": "jaccard@0.95"
+      },
+      {
+        "pair": [
+          "T0084",
+          "T0362"
+        ],
+        "stratum": "all_at_or_below_95"
+      },
+      {
+        "pair": [
+          "T0085",
+          "T0452"
+        ],
+        "stratum": "edit@0.99"
+      },
+      {
+        "pair": [
+          "T0088",
+          "T0128"
+        ],
+        "stratum": "cosine@0.975"
+      },
+      {
+        "pair": [
+          "T0089",
+          "T0479"
+        ],
+        "stratum": "cosine@0.95"
+      },
+      {
+        "pair": [
+          "T0091",
+          "T0470"
+        ],
+        "stratum": "edit@0.999"
+      },
+      {
+        "pair": [
+          "T0098",
+          "T0203"
+        ],
+        "stratum": "anchor_cosine"
+      },
+      {
+        "pair": [
+          "T0104",
+          "T0270"
+        ],
+        "stratum": "cosine@0.99"
+      },
+      {
+        "pair": [
+          "T0110",
+          "T0208"
+        ],
+        "stratum": "anchor_jaccard"
+      },
+      {
+        "pair": [
+          "T0116",
+          "T0315"
+        ],
+        "stratum": "cosine@0.95"
+      },
+      {
+        "pair": [
+          "T0124",
+          "T0317"
+        ],
+        "stratum": "jaccard@0.99"
+      },
+      {
+        "pair": [
+          "T0126",
+          "T0485"
+        ],
+        "stratum": "edit@0.975"
+      },
+      {
+        "pair": [
+          "T0148",
+          "T0215"
+        ],
+        "stratum": "edit@0.95"
+      },
+      {
+        "pair": [
+          "T0169",
+          "T0439"
+        ],
+        "stratum": "cosine@0.999"
+      },
+      {
+        "pair": [
+          "T0184",
+          "T0343"
+        ],
+        "stratum": "edit@0.99"
+      },
+      {
+        "pair": [
+          "T0185",
+          "T0339"
+        ],
+        "stratum": "edit@0.99"
+      },
+      {
+        "pair": [
+          "T0190",
+          "T0353"
+        ],
+        "stratum": "jaccard@0.999"
+      },
+      {
+        "pair": [
+          "T0193",
+          "T0421"
+        ],
+        "stratum": "all_at_or_below_95"
+      },
+      {
+        "pair": [
+          "T0204",
+          "T0272"
+        ],
+        "stratum": "cosine@0.975"
+      },
+      {
+        "pair": [
+          "T0209",
+          "T0259"
+        ],
+        "stratum": "jaccard@0.975"
+      },
+      {
+        "pair": [
+          "T0217",
+          "T0450"
+        ],
+        "stratum": "jaccard@0.95"
+      },
+      {
+        "pair": [
+          "T0222",
+          "T0228"
+        ],
+        "stratum": "edit@0.99"
+      },
+      {
+        "pair": [
+          "T0223",
+          "T0323"
+        ],
+        "stratum": "all_at_or_below_95"
+      },
+      {
+        "pair": [
+          "T0239",
+          "T0253"
+        ],
+        "stratum": "edit@0.999"
+      },
+      {
+        "pair": [
+          "T0245",
+          "T0296"
+        ],
+        "stratum": "anchor_jaccard"
+      },
+      {
+        "pair": [
+          "T0246",
+          "T0452"
+        ],
+        "stratum": "jaccard@0.95"
+      },
+      {
+        "pair": [
+          "T0254",
+          "T0464"
+        ],
+        "stratum": "jaccard@0.975"
+      },
+      {
+        "pair": [
+          "T0256",
+          "T0440"
+        ],
+        "stratum": "jaccard@0.999"
+      },
+      {
+        "pair": [
+          "T0258",
+          "T0392"
+        ],
+        "stratum": "cosine@0.99"
+      },
+      {
+        "pair": [
+          "T0269",
+          "T0278"
+        ],
+        "stratum": "cosine@0.999"
+      },
+      {
+        "pair": [
+          "T0291",
+          "T0297"
+        ],
+        "stratum": "edit@0.95"
+      },
+      {
+        "pair": [
+          "T0292",
+          "T0301"
+        ],
+        "stratum": "edit@0.999"
+      },
+      {
+        "pair": [
+          "T0295",
+          "T0484"
+        ],
+        "stratum": "anchor_jaccard"
+      },
+      {
+        "pair": [
+          "T0296",
+          "T0434"
+        ],
+        "stratum": "jaccard@0.975"
+      },
+      {
+        "pair": [
+          "T0298",
+          "T0472"
+        ],
+        "stratum": "edit@0.975"
+      },
+      {
+        "pair": [
+          "T0305",
+          "T0345"
+        ],
+        "stratum": "edit@0.975"
+      },
+      {
+        "pair": [
+          "T0307",
+          "T0409"
+        ],
+        "stratum": "cosine@0.999"
+      },
+      {
+        "pair": [
+          "T0311",
+          "T0463"
+        ],
+        "stratum": "jaccard@0.999"
+      },
+      {
+        "pair": [
+          "T0323",
+          "T0443"
+        ],
+        "stratum": "jaccard@0.99"
+      },
+      {
+        "pair": [
+          "T0343",
+          "T0448"
+        ],
+        "stratum": "anchor_edit"
+      },
+      {
+        "pair": [
+          "T0344",
+          "T0486"
+        ],
+        "stratum": "cosine@0.95"
+      },
+      {
+        "pair": [
+          "T0347",
+          "T0402"
+        ],
+        "stratum": "jaccard@0.99"
+      },
+      {
+        "pair": [
+          "T0383",
+          "T0420"
+        ],
+        "stratum": "cosine@0.99"
+      },
+      {
+        "pair": [
+          "T0398",
+          "T0437"
+        ],
+        "stratum": "cosine@0.975"
+      },
+      {
+        "pair": [
+          "T0402",
+          "T0411"
+        ],
+        "stratum": "anchor_edit"
+      },
+      {
+        "pair": [
+          "T0403",
+          "T0430"
+        ],
+        "stratum": "jaccard@0.95"
+      },
+      {
+        "pair": [
+          "T0408",
+          "T0412"
+        ],
+        "stratum": "cosine@0.95"
+      },
+      {
+        "pair": [
+          "T0411",
+          "T0448"
+        ],
+        "stratum": "anchor_edit"
+      },
+      {
+        "pair": [
+          "T0457",
+          "T0459"
+        ],
+        "stratum": "anchor_cosine"
+      }
+    ]
+  },
+  "metrics": {
+    "cosine": {
+      "mean": 0.0034173848331927044,
+      "max": 0.726664,
+      "nonzero": 3735,
+      "threshold_candidates": [
+        {
+          "quantile": 0.95,
+          "cutoff": 0.0,
+          "review_labels_at_or_above": {
+            "different": 43,
+            "related": 8,
+            "close": 1
+          }
+        },
+        {
+          "quantile": 0.975,
+          "cutoff": 0.062296,
+          "review_labels_at_or_above": {
+            "different": 18,
+            "related": 7,
+            "close": 1
+          }
+        },
+        {
+          "quantile": 0.99,
+          "cutoff": 0.113759,
+          "review_labels_at_or_above": {
+            "different": 11,
+            "related": 7,
+            "close": 1
+          }
+        },
+        {
+          "quantile": 0.999,
+          "cutoff": 0.288133,
+          "review_labels_at_or_above": {
+            "different": 3,
+            "related": 4,
+            "close": 1
+          }
+        }
+      ]
+    },
+    "edit": {
+      "mean": 0.03709175670149932,
+      "max": 0.909091,
+      "nonzero": 63310,
+      "threshold_candidates": [
+        {
+          "quantile": 0.95,
+          "cutoff": 0.130435,
+          "review_labels_at_or_above": {
+            "different": 24,
+            "related": 8,
+            "close": 1
+          }
+        },
+        {
+          "quantile": 0.975,
+          "cutoff": 0.166667,
+          "review_labels_at_or_above": {
+            "different": 17,
+            "related": 7,
+            "close": 1
+          }
+        },
+        {
+          "quantile": 0.99,
+          "cutoff": 0.217391,
+          "review_labels_at_or_above": {
+            "different": 11,
+            "related": 6,
+            "close": 1
+          }
+        },
+        {
+          "quantile": 0.999,
+          "cutoff": 0.380952,
+          "review_labels_at_or_above": {
+            "different": 3,
+            "related": 4,
+            "close": 1
+          }
+        }
+      ]
+    },
+    "jaccard": {
+      "mean": 0.01178449482034417,
+      "max": 0.7083333333333334,
+      "nonzero": 43000,
+      "threshold_candidates": [
+        {
+          "quantile": 0.95,
+          "cutoff": 0.046512,
+          "review_labels_at_or_above": {
+            "different": 29,
+            "related": 8,
+            "close": 1
+          }
+        },
+        {
+          "quantile": 0.975,
+          "cutoff": 0.064516,
+          "review_labels_at_or_above": {
+            "different": 18,
+            "related": 8,
+            "close": 1
+          }
+        },
+        {
+          "quantile": 0.99,
+          "cutoff": 0.1,
+          "review_labels_at_or_above": {
+            "different": 10,
+            "related": 7,
+            "close": 1
+          }
+        },
+        {
+          "quantile": 0.999,
+          "cutoff": 0.192099,
+          "review_labels_at_or_above": {
+            "related": 5,
+            "different": 3,
+            "close": 1
+          }
+        }
+      ]
+    }
+  },
+  "spearman": {
+    "cosine_vs_edit": 0.15578935520319637,
+    "cosine_vs_jaccard": 0.25092954630205566,
+    "edit_vs_jaccard": 0.4788214929442816
+  },
+  "length_benchmark": [
+    {
+      "length": 24,
+      "python_dp_us": 76.0,
+      "rapidfuzz_us": 0.213,
+      "jaccard_cold_us": 6.162,
+      "jaccard_cached_us": 0.605
+    },
+    {
+      "length": 128,
+      "python_dp_us": 2326.525,
+      "rapidfuzz_us": 3.675,
+      "jaccard_cold_us": 35.148,
+      "jaccard_cached_us": 4.713
+    },
+    {
+      "length": 512,
+      "python_dp_us": 35705.5,
+      "rapidfuzz_us": 26.898,
+      "jaccard_cold_us": 157.868,
+      "jaccard_cached_us": 23.653
+    },
+    {
+      "length": 2048,
+      "python_dp_us": null,
+      "rapidfuzz_us": 358.331,
+      "jaccard_cold_us": 717.431,
+      "jaccard_cached_us": 141.828
+    }
+  ],
+  "length_benchmark_definition": "Synthetic Chinese strings with equal lengths and roughly 10% substitutions. Median of five runs in microseconds per pair. Cached excludes set construction."
+}

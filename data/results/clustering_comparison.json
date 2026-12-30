@@ -1,0 +1,1404 @@
+{
+  "protocol": {
+    "scikit_learn_version": "1.7.2",
+    "seeds": [
+      42,
+      7,
+      19,
+      73,
+      109
+    ],
+    "k_values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "n_init_per_seed": 20,
+    "max_cluster_share": 0.75,
+    "selection": "Eligible if min size >= max(8, ceil(2% of titles)) and max share <= 75%. Maximize Euclidean silhouette, then mean seed ARI, then prefer smaller K. If no K is eligible, keep the best silhouette as a flagged diagnostic.",
+    "comparison": "L2-normalized TF-IDF. OpenCC t2s on both pipelines for expanded corpus only. Word unigrams use jieba and stopwords. Character 2–3 grams use normalized alphanumeric text."
+  },
+  "corpora": {
+    "original": {
+      "title_count": 497,
+      "by_provider": {
+        "OpenAlex": 497
+      },
+      "word": {
+        "dimensions": 2114,
+        "nnz": 3422,
+        "selected": {
+          "k": 8,
+          "inertia": 477.04387914120576,
+          "silhouette": 0.008606004366081502,
+          "calinski_harabasz": 2.5276731143379862,
+          "davies_bouldin": 6.042433157746613,
+          "min_cluster_size": 10,
+          "max_cluster_share": 0.6639839034205232,
+          "stability_mean_ari": 0.46470922175605567,
+          "stability_min_ari": 0.3491298579816134,
+          "provider_ami": 0.0,
+          "elapsed_seconds_all_seeds": 0.31,
+          "eligible": true,
+          "inertia_reduction_from_previous": 0.004775319361250369
+        },
+        "any_eligible": true,
+        "minimum_cluster_size": 10,
+        "candidates": [
+          {
+            "k": 2,
+            "inertia": 490.34889094827207,
+            "silhouette": 0.004184408672812501,
+            "calinski_harabasz": 3.993610861983587,
+            "davies_bouldin": 5.390491316118545,
+            "min_cluster_size": 33,
+            "max_cluster_share": 0.9336016096579477,
+            "stability_mean_ari": 0.9855813481210223,
+            "stability_min_ari": 0.9639533703025559,
+            "provider_ami": 0.0,
+            "elapsed_seconds_all_seeds": 1.541,
+            "eligible": false,
+            "inertia_reduction_from_previous": null
+          },
+          {
+            "k": 3,
+            "inertia": 488.1174826859799,
+            "silhouette": 0.004154383976495407,
+            "calinski_harabasz": 3.1310313201953153,
+            "davies_bouldin": 5.8794493187558485,
+            "min_cluster_size": 24,
+            "max_cluster_share": 0.8873239436619719,
+            "stability_mean_ari": 0.6625541049316179,
+            "stability_min_ari": 0.5697591550092989,
+            "provider_ami": 0.0,
+            "elapsed_seconds_all_seeds": 0.14,
+            "eligible": false,
+            "inertia_reduction_from_previous": 0.004550654245341351
+          },
+          {
+            "k": 4,
+            "inertia": 485.70006514463773,
+            "silhouette": 0.005594895116333278,
+            "calinski_harabasz": 2.911413792398413,
+            "davies_bouldin": 5.8225567674365895,
+            "min_cluster_size": 9,
+            "max_cluster_share": 0.8470824949698189,
+            "stability_mean_ari": 0.48693293546074656,
+            "stability_min_ari": 0.3462061326539687,
+            "provider_ami": 0.0,
+            "elapsed_seconds_all_seeds": 0.172,
+            "eligible": false,
+            "inertia_reduction_from_previous": 0.004952532181473524
+          },
+          {
+            "k": 5,
+            "inertia": 483.8259522410969,
+            "silhouette": 0.0052551309837840345,
+            "calinski_harabasz": 2.6640159640951677,
+            "davies_bouldin": 5.292942738438173,
+            "min_cluster_size": 8,
+            "max_cluster_share": 0.8289738430583501,
+            "stability_mean_ari": 0.49142000352402465,
+            "stability_min_ari": 0.31492610411265887,
+            "provider_ami": 0.0,
+            "elapsed_seconds_all_seeds": 0.23,
+            "eligible": false,
+            "inertia_reduction_from_previous": 0.0038585807127341793
+          },
+          {
+            "k": 6,
+            "inertia": 480.7114022460776,
+            "silhouette": 0.007400741554750235,
+            "calinski_harabasz": 2.776903245457147,
+            "davies_bouldin": 5.287162896540386,
+            "min_cluster_size": 7,
+            "max_cluster_share": 0.8008048289738431,
+            "stability_mean_ari": 0.41463844293214286,
+            "stability_min_ari": 0.32426376890036357,
+            "provider_ami": 0.0,
+            "elapsed_seconds_all_seeds": 0.258,
+            "eligible": false,
+            "inertia_reduction_from_previous": 0.006437335534798375
+          },
+          {
+            "k": 7,
+            "inertia": 479.33284656388554,
+            "silhouette": 0.004804459779718589,
+            "calinski_harabasz": 2.550887143493284,
+            "davies_bouldin": 5.721483209066869,
+            "min_cluster_size": 6,
+            "max_cluster_share": 0.7565392354124748,
+            "stability_mean_ari": 0.375322199418743,
+            "stability_min_ari": 0.20420489695034988,
+            "provider_ami": 0.0,
+            "elapsed_seconds_all_seeds": 0.303,
+            "eligible": false,
+            "inertia_reduction_from_previous": 0.002867740760362492
+          },
+          {
+            "k": 8,
+            "inertia": 477.04387914120576,
+            "silhouette": 0.008606004366081502,
+            "calinski_harabasz": 2.5276731143379862,
+            "davies_bouldin": 6.042433157746613,
+            "min_cluster_size": 10,
+            "max_cluster_share": 0.6639839034205232,
+            "stability_mean_ari": 0.46470922175605567,
+            "stability_min_ari": 0.3491298579816134,
+            "provider_ami": 0.0,
+            "elapsed_seconds_all_seeds": 0.31,
+            "eligible": true,
+            "inertia_reduction_from_previous": 0.004775319361250369
+          },
+          {
+            "k": 9,
+            "inertia": 474.89308866555706,
+            "silhouette": 0.008781038260998374,
+            "calinski_harabasz": 2.4934563678336743,
+            "davies_bouldin": 4.844408009406835,
+            "min_cluster_size": 3,
+            "max_cluster_share": 0.7364185110663984,
+            "stability_mean_ari": 0.40030095740089405,
+            "stability_min_ari": 0.2808012344165938,
+            "provider_ami": 0.0,
+            "elapsed_seconds_all_seeds": 0.316,
+            "eligible": false,
+            "inertia_reduction_from_previous": 0.004508579964427271
+          },
+          {
+            "k": 10,
+            "inertia": 471.08209252639284,
+            "silhouette": 0.012293280838999578,
+            "calinski_harabasz": 2.667509779558461,
+            "davies_bouldin": 5.2369213383857245,
+            "min_cluster_size": 7,
+            "max_cluster_share": 0.6639839034205232,
+            "stability_mean_ari": 0.4278327515775655,
+            "stability_min_ari": 0.31025312076554995,
+            "provider_ami": 0.0,
+            "elapsed_seconds_all_seeds": 0.33,
+            "eligible": false,
+            "inertia_reduction_from_previous": 0.00802495599561801
+          }
+        ],
+        "clusters": [
+          {
+            "id": 0,
+            "size": 330,
+            "by_provider": {
+              "OpenAlex": 330
+            },
+            "top_features": [
+              "表达",
+              "细胞",
+              "汉语",
+              "岁",
+              "儿童",
+              "发展",
+              "功能",
+              "行为"
+            ],
+            "representatives": [
+              "T0110",
+              "T0208",
+              "T0183"
+            ]
+          },
+          {
+            "id": 1,
+            "size": 35,
+            "by_provider": {
+              "OpenAlex": 35
+            },
+            "top_features": [
+              "过程",
+              "氧化",
+              "反应",
+              "催化",
+              "催化剂",
+              "烯烃",
+              "ce",
+              "选择性"
+            ],
+            "representatives": [
+              "T0070",
+              "T0012",
+              "T0079"
+            ]
+          },
+          {
+            "id": 2,
+            "size": 36,
+            "by_provider": {
+              "OpenAlex": 36
+            },
+            "top_features": [
+              "特征",
+              "变化",
+              "中国",
+              "时空",
+              "欧亚大陆",
+              "近",
+              "青藏高原",
+              "呼吸"
+            ],
+            "representatives": [
+              "T0411",
+              "T0448",
+              "T0347"
+            ]
+          },
+          {
+            "id": 3,
+            "size": 26,
+            "by_provider": {
+              "OpenAlex": 26
+            },
+            "top_features": [
+              "甘肃省",
+              "网络",
+              "分子",
+              "构建",
+              "社会",
+              "基因",
+              "植树造林",
+              "探究"
+            ],
+            "representatives": [
+              "T0453",
+              "T0473",
+              "T0054"
+            ]
+          },
+          {
+            "id": 4,
+            "size": 14,
+            "by_provider": {
+              "OpenAlex": 14
+            },
+            "top_features": [
+              "世纪",
+              "年代",
+              "小说",
+              "书写",
+              "体育",
+              "环保",
+              "思想",
+              "饥荒"
+            ],
+            "representatives": [
+              "T0395",
+              "T0050",
+              "T0435"
+            ]
+          },
+          {
+            "id": 5,
+            "size": 15,
+            "by_provider": {
+              "OpenAlex": 15
+            },
+            "top_features": [
+              "美国",
+              "政策",
+              "演变",
+              "伊朗",
+              "英国",
+              "时期",
+              "安哥拉",
+              "沙特阿拉伯"
+            ],
+            "representatives": [
+              "T0346",
+              "T0370",
+              "T0292"
+            ]
+          },
+          {
+            "id": 6,
+            "size": 31,
+            "by_provider": {
+              "OpenAlex": 31
+            },
+            "top_features": [
+              "合成",
+              "取代",
+              "衍生物",
+              "全",
+              "吡啶",
+              "产物",
+              "天然",
+              "催化"
+            ],
+            "representatives": [
+              "T0237",
+              "T0186",
+              "T0371"
+            ]
+          },
+          {
+            "id": 7,
+            "size": 10,
+            "by_provider": {
+              "OpenAlex": 10
+            },
+            "top_features": [
+              "吸附",
+              "烯",
+              "vi",
+              "重金属",
+              "石墨",
+              "as",
+              "纳米材料",
+              "表面"
+            ],
+            "representatives": [
+              "T0142",
+              "T0105",
+              "T0037"
+            ]
+          }
+        ]
+      },
+      "character": {
+        "dimensions": 14226,
+        "nnz": 20507,
+        "selected": {
+          "k": 7,
+          "inertia": 480.49894038423633,
+          "silhouette": 0.006139067805037636,
+          "calinski_harabasz": 2.2561824504998054,
+          "davies_bouldin": 10.10108167635583,
+          "min_cluster_size": 46,
+          "max_cluster_share": 0.3058350100603622,
+          "stability_mean_ari": 0.3088603555822799,
+          "stability_min_ari": 0.2280309240293282,
+          "provider_ami": 0.0,
+          "elapsed_seconds_all_seeds": 0.552,
+          "eligible": true,
+          "inertia_reduction_from_previous": 0.003515150304269644
+        },
+        "any_eligible": true,
+        "minimum_cluster_size": 10,
+        "candidates": [
+          {
+            "k": 2,
+            "inertia": 489.63145835342146,
+            "silhouette": 0.004464427979892428,
+            "calinski_harabasz": 4.187509378139868,
+            "davies_bouldin": 9.032469983371865,
+            "min_cluster_size": 112,
+            "max_cluster_share": 0.7746478873239436,
+            "stability_mean_ari": 0.810071346414724,
+            "stability_min_ari": 0.5549360177163819,
+            "provider_ami": 0.0,
+            "elapsed_seconds_all_seeds": 0.141,
+            "eligible": false,
+            "inertia_reduction_from_previous": null
+          },
+          {
+            "k": 3,
+            "inertia": 486.1978496409236,
+            "silhouette": 0.0052932664505015315,
+            "calinski_harabasz": 3.848635835022477,
+            "davies_bouldin": 6.981009543915461,
+            "min_cluster_size": 48,
+            "max_cluster_share": 0.7806841046277666,
+            "stability_mean_ari": 0.49065648746085416,
+            "stability_min_ari": 0.34443219625548654,
+            "provider_ami": 0.0,
+            "elapsed_seconds_all_seeds": 0.228,
+            "eligible": false,
+            "inertia_reduction_from_previous": 0.007012639106246806
+          },
+          {
+            "k": 4,
+            "inertia": 484.7990549051144,
+            "silhouette": 0.005474365261798136,
+            "calinski_harabasz": 3.042103727837136,
+            "davies_bouldin": 11.659022876876831,
+            "min_cluster_size": 51,
+            "max_cluster_share": 0.4426559356136821,
+            "stability_mean_ari": 0.4390346152524466,
+            "stability_min_ari": 0.3215455471530213,
+            "provider_ami": 0.0,
+            "elapsed_seconds_all_seeds": 0.323,
+            "eligible": true,
+            "inertia_reduction_from_previous": 0.002877007244771353
+          },
+          {
+            "k": 5,
+            "inertia": 483.48347175619097,
+            "silhouette": 0.005215297119231635,
+            "calinski_harabasz": 2.6178348095257715,
+            "davies_bouldin": 11.17587960181374,
+            "min_cluster_size": 46,
+            "max_cluster_share": 0.3843058350100604,
+            "stability_mean_ari": 0.405409727876064,
+            "stability_min_ari": 0.24149118439353404,
+            "provider_ami": 0.0,
+            "elapsed_seconds_all_seeds": 0.388,
+            "eligible": true,
+            "inertia_reduction_from_previous": 0.00271366690098218
+          },
+          {
+            "k": 6,
+            "inertia": 482.1939245046759,
+            "silhouette": 0.005559844044912557,
+            "calinski_harabasz": 2.35822011856689,
+            "davies_bouldin": 10.54643069831006,
+            "min_cluster_size": 44,
+            "max_cluster_share": 0.3822937625754527,
+            "stability_mean_ari": 0.28898915190831187,
+            "stability_min_ari": 0.23483528632017373,
+            "provider_ami": 0.0,
+            "elapsed_seconds_all_seeds": 0.488,
+            "eligible": true,
+            "inertia_reduction_from_previous": 0.0026672002805616765
+          },
+          {
+            "k": 7,
+            "inertia": 480.49894038423633,
+            "silhouette": 0.006139067805037636,
+            "calinski_harabasz": 2.2561824504998054,
+            "davies_bouldin": 10.10108167635583,
+            "min_cluster_size": 46,
+            "max_cluster_share": 0.3058350100603622,
+            "stability_mean_ari": 0.3088603555822799,
+            "stability_min_ari": 0.2280309240293282,
+            "provider_ami": 0.0,
+            "elapsed_seconds_all_seeds": 0.552,
+            "eligible": true,
+            "inertia_reduction_from_previous": 0.003515150304269644
+          },
+          {
+            "k": 8,
+            "inertia": 479.3238852142115,
+            "silhouette": 0.005031470134838628,
+            "calinski_harabasz": 2.105908892929024,
+            "davies_bouldin": 9.516349162284047,
+            "min_cluster_size": 19,
+            "max_cluster_share": 0.289738430583501,
+            "stability_mean_ari": 0.2943279267431516,
+            "stability_min_ari": 0.20119417113444568,
+            "provider_ami": 0.0,
+            "elapsed_seconds_all_seeds": 0.631,
+            "eligible": true,
+            "inertia_reduction_from_previous": 0.0024454896176986404
+          },
+          {
+            "k": 9,
+            "inertia": 478.2050712894046,
+            "silhouette": 0.005798466842071645,
+            "calinski_harabasz": 1.985920636349463,
+            "davies_bouldin": 9.017074006077092,
+            "min_cluster_size": 16,
+            "max_cluster_share": 0.24748490945674045,
+            "stability_mean_ari": 0.2247148308238895,
+            "stability_min_ari": 0.18182847133851177,
+            "provider_ami": 0.0,
+            "elapsed_seconds_all_seeds": 0.739,
+            "eligible": true,
+            "inertia_reduction_from_previous": 0.0023341501630090573
+          },
+          {
+            "k": 10,
+            "inertia": 476.8340048711816,
+            "silhouette": 0.0059146716223380195,
+            "calinski_harabasz": 1.9222993831529565,
+            "davies_bouldin": 8.81679571775403,
+            "min_cluster_size": 21,
+            "max_cluster_share": 0.2012072434607646,
+            "stability_mean_ari": 0.29266638404146483,
+            "stability_min_ari": 0.2367007565716671,
+            "provider_ami": 0.0,
+            "elapsed_seconds_all_seeds": 1.032,
+            "eligible": true,
+            "inertia_reduction_from_previous": 0.00286710974127926
+          }
+        ],
+        "clusters": [
+          {
+            "id": 0,
+            "size": 152,
+            "by_provider": {
+              "OpenAlex": 152
+            },
+            "top_features": [
+              "影响",
+              "分析",
+              "研究",
+              "的影响",
+              "的影",
+              "10",
+              "in",
+              "中的"
+            ],
+            "representatives": [
+              "T0008",
+              "T0456",
+              "T0079"
+            ]
+          },
+          {
+            "id": 1,
+            "size": 56,
+            "by_provider": {
+              "OpenAlex": 56
+            },
+            "top_features": [
+              "19",
+              "研究1",
+              "究1",
+              "94",
+              "194",
+              "究19",
+              "91",
+              "191"
+            ],
+            "representatives": [
+              "T0252",
+              "T0065",
+              "T0482"
+            ]
+          },
+          {
+            "id": 2,
+            "size": 49,
+            "by_provider": {
+              "OpenAlex": 49
+            },
+            "top_features": [
+              "基于",
+              "污染",
+              "研究",
+              "as",
+              "模型",
+              "模拟",
+              "om",
+              "a2"
+            ],
+            "representatives": [
+              "T0334",
+              "T0212",
+              "T0161"
+            ]
+          },
+          {
+            "id": 3,
+            "size": 58,
+            "by_provider": {
+              "OpenAlex": 58
+            },
+            "top_features": [
+              "20",
+              "201",
+              "01",
+              "00",
+              "200",
+              "020",
+              "02",
+              "分析"
+            ],
+            "representatives": [
+              "T0256",
+              "T0303",
+              "T0183"
+            ]
+          },
+          {
+            "id": 4,
+            "size": 46,
+            "by_provider": {
+              "OpenAlex": 46
+            },
+            "top_features": [
+              "关系",
+              "及其",
+              "的关",
+              "的关系",
+              "发展",
+              "作用",
+              "的发",
+              "研究"
+            ],
+            "representatives": [
+              "T0110",
+              "T0208",
+              "T0266"
+            ]
+          },
+          {
+            "id": 5,
+            "size": 51,
+            "by_provider": {
+              "OpenAlex": 51
+            },
+            "top_features": [
+              "合成",
+              "的合",
+              "的合成",
+              "合成研",
+              "成研",
+              "成研究",
+              "研究",
+              "23"
+            ],
+            "representatives": [
+              "T0186",
+              "T0091",
+              "T0371"
+            ]
+          },
+          {
+            "id": 6,
+            "size": 85,
+            "by_provider": {
+              "OpenAlex": 85
+            },
+            "top_features": [
+              "研究",
+              "汉语",
+              "应研",
+              "应研究",
+              "p2",
+              "的研究",
+              "理论",
+              "的研"
+            ],
+            "representatives": [
+              "T0338",
+              "T0278",
+              "T0492"
+            ]
+          }
+        ]
+      },
+      "cross_representation_ari": 0.05630071814964994
+    },
+    "expanded": {
+      "title_count": 977,
+      "by_provider": {
+        "OpenAlex": 497,
+        "NDLTD": 480
+      },
+      "word": {
+        "dimensions": 4069,
+        "nnz": 7468,
+        "selected": {
+          "k": 8,
+          "inertia": 954.0179844833472,
+          "silhouette": 0.004753998398479012,
+          "calinski_harabasz": 2.80435389749007,
+          "davies_bouldin": 7.9819289003749905,
+          "min_cluster_size": 24,
+          "max_cluster_share": 0.6939611054247697,
+          "stability_mean_ari": 0.3464662103405432,
+          "stability_min_ari": 0.2621845192652351,
+          "provider_ami": 0.06242785755815748,
+          "elapsed_seconds_all_seeds": 0.346,
+          "eligible": true,
+          "inertia_reduction_from_previous": 0.0036645925604047056
+        },
+        "any_eligible": true,
+        "minimum_cluster_size": 20,
+        "candidates": [
+          {
+            "k": 2,
+            "inertia": 968.904557918141,
+            "silhouette": 0.0027734790885508547,
+            "calinski_harabasz": 4.468325618564149,
+            "davies_bouldin": 5.321646476485324,
+            "min_cluster_size": 35,
+            "max_cluster_share": 0.9641760491299898,
+            "stability_mean_ari": 0.5394609324722817,
+            "stability_min_ari": -0.03027384902857374,
+            "provider_ami": 0.03880075475307092,
+            "elapsed_seconds_all_seeds": 0.106,
+            "eligible": false,
+            "inertia_reduction_from_previous": null
+          },
+          {
+            "k": 3,
+            "inertia": 965.9958421271193,
+            "silhouette": 0.0025238471405922753,
+            "calinski_harabasz": 3.7050003403496587,
+            "davies_bouldin": 6.570026400481048,
+            "min_cluster_size": 35,
+            "max_cluster_share": 0.9222108495394064,
+            "stability_mean_ari": 0.5427958042292973,
+            "stability_min_ari": 0.45463109611279456,
+            "provider_ami": 0.03124787437931771,
+            "elapsed_seconds_all_seeds": 0.141,
+            "eligible": false,
+            "inertia_reduction_from_previous": 0.003002066372018681
+          },
+          {
+            "k": 4,
+            "inertia": 963.1729984275397,
+            "silhouette": 0.0030797465173060482,
+            "calinski_harabasz": 3.4252440205248518,
+            "davies_bouldin": 7.690902481465206,
+            "min_cluster_size": 35,
+            "max_cluster_share": 0.8526100307062436,
+            "stability_mean_ari": 0.405902796026582,
+            "stability_min_ari": 0.2229539332147863,
+            "provider_ami": 0.09118505855433355,
+            "elapsed_seconds_all_seeds": 0.182,
+            "eligible": false,
+            "inertia_reduction_from_previous": 0.002922211024597907
+          },
+          {
+            "k": 5,
+            "inertia": 961.6128023955962,
+            "silhouette": 0.003109670059361056,
+            "calinski_harabasz": 2.9647188101872817,
+            "davies_bouldin": 7.180260705640935,
+            "min_cluster_size": 27,
+            "max_cluster_share": 0.8618219037871033,
+            "stability_mean_ari": 0.2937045723878945,
+            "stability_min_ari": 0.17749200387333172,
+            "provider_ami": 0.03100001849747632,
+            "elapsed_seconds_all_seeds": 0.213,
+            "eligible": false,
+            "inertia_reduction_from_previous": 0.0016198502600162895
+          },
+          {
+            "k": 6,
+            "inertia": 958.5777470641909,
+            "silhouette": 0.003730812874066321,
+            "calinski_harabasz": 2.99171410516811,
+            "davies_bouldin": 8.686154125880607,
+            "min_cluster_size": 24,
+            "max_cluster_share": 0.7185261003070624,
+            "stability_mean_ari": 0.21465856165039274,
+            "stability_min_ari": 0.11110514820887578,
+            "provider_ami": 0.07235986533103596,
+            "elapsed_seconds_all_seeds": 0.265,
+            "eligible": true,
+            "inertia_reduction_from_previous": 0.003156213523618079
+          },
+          {
+            "k": 7,
+            "inertia": 957.5269305494257,
+            "silhouette": 0.0033187655792641605,
+            "calinski_harabasz": 2.6706781748678856,
+            "davies_bouldin": 7.955258125212171,
+            "min_cluster_size": 21,
+            "max_cluster_share": 0.7604912998976459,
+            "stability_mean_ari": 0.2554338542474159,
+            "stability_min_ari": 0.1370170042695383,
+            "provider_ami": 0.06788347433669518,
+            "elapsed_seconds_all_seeds": 0.305,
+            "eligible": false,
+            "inertia_reduction_from_previous": 0.0010962246077415151
+          },
+          {
+            "k": 8,
+            "inertia": 954.0179844833472,
+            "silhouette": 0.004753998398479012,
+            "calinski_harabasz": 2.80435389749007,
+            "davies_bouldin": 7.9819289003749905,
+            "min_cluster_size": 24,
+            "max_cluster_share": 0.6939611054247697,
+            "stability_mean_ari": 0.3464662103405432,
+            "stability_min_ari": 0.2621845192652351,
+            "provider_ami": 0.06242785755815748,
+            "elapsed_seconds_all_seeds": 0.346,
+            "eligible": true,
+            "inertia_reduction_from_previous": 0.0036645925604047056
+          },
+          {
+            "k": 9,
+            "inertia": 950.9930066410526,
+            "silhouette": 0.005187659943154667,
+            "calinski_harabasz": 2.8439588681794747,
+            "davies_bouldin": 7.271040811624662,
+            "min_cluster_size": 16,
+            "max_cluster_share": 0.6970317297850563,
+            "stability_mean_ari": 0.33439124724139185,
+            "stability_min_ari": 0.1587687782162397,
+            "provider_ami": 0.06934083861376603,
+            "elapsed_seconds_all_seeds": 0.388,
+            "eligible": false,
+            "inertia_reduction_from_previous": 0.003170776538277475
+          },
+          {
+            "k": 10,
+            "inertia": 949.8750521386596,
+            "silhouette": 0.0051913671712224135,
+            "calinski_harabasz": 2.6547807488666373,
+            "davies_bouldin": 7.402396348841021,
+            "min_cluster_size": 16,
+            "max_cluster_share": 0.6622313203684749,
+            "stability_mean_ari": 0.28060542360965535,
+            "stability_min_ari": 0.17477114454175308,
+            "provider_ami": 0.06720003058162075,
+            "elapsed_seconds_all_seeds": 0.421,
+            "eligible": false,
+            "inertia_reduction_from_previous": 0.0011755654295941176
+          }
+        ],
+        "clusters": [
+          {
+            "id": 0,
+            "size": 678,
+            "by_provider": {
+              "OpenAlex": 354,
+              "NDLTD": 324
+            },
+            "top_features": [
+              "台湾",
+              "行为",
+              "学习",
+              "教学",
+              "发展",
+              "自我",
+              "运用",
+              "表达"
+            ],
+            "representatives": [
+              "N0277",
+              "N0272",
+              "N0202"
+            ]
+          },
+          {
+            "id": 1,
+            "size": 44,
+            "by_provider": {
+              "OpenAlex": 36,
+              "NDLTD": 8
+            },
+            "top_features": [
+              "特征",
+              "中国",
+              "变化",
+              "时空",
+              "欧亚大陆",
+              "近",
+              "主要",
+              "青藏高原"
+            ],
+            "representatives": [
+              "T0411",
+              "T0347",
+              "T0448"
+            ]
+          },
+          {
+            "id": 2,
+            "size": 82,
+            "by_provider": {
+              "OpenAlex": 20,
+              "NDLTD": 62
+            },
+            "top_features": [
+              "为例",
+              "设计",
+              "公司",
+              "概念",
+              "系统",
+              "资料",
+              "扩张",
+              "纪录"
+            ],
+            "representatives": [
+              "N0188",
+              "N0149",
+              "N0180"
+            ]
+          },
+          {
+            "id": 3,
+            "size": 37,
+            "by_provider": {
+              "OpenAlex": 35,
+              "NDLTD": 2
+            },
+            "top_features": [
+              "合成",
+              "取代",
+              "全",
+              "衍生物",
+              "催化",
+              "吡啶",
+              "产物",
+              "天然"
+            ],
+            "representatives": [
+              "T0371",
+              "T0186",
+              "T0176"
+            ]
+          },
+          {
+            "id": 4,
+            "size": 54,
+            "by_provider": {
+              "OpenAlex": 8,
+              "NDLTD": 46
+            },
+            "top_features": [
+              "创作",
+              "中心",
+              "利用",
+              "论述",
+              "法",
+              "智慧",
+              "网路",
+              "为例"
+            ],
+            "representatives": [
+              "N0432",
+              "T0475",
+              "N0089"
+            ]
+          },
+          {
+            "id": 5,
+            "size": 29,
+            "by_provider": {
+              "OpenAlex": 8,
+              "NDLTD": 21
+            },
+            "top_features": [
+              "相关性",
+              "工作",
+              "压力",
+              "源",
+              "防疫",
+              "保单",
+              "争议",
+              "支持"
+            ],
+            "representatives": [
+              "N0414",
+              "N0419",
+              "N0339"
+            ]
+          },
+          {
+            "id": 6,
+            "size": 24,
+            "by_provider": {
+              "OpenAlex": 16,
+              "NDLTD": 8
+            },
+            "top_features": [
+              "美国",
+              "政策",
+              "演变",
+              "伊朗",
+              "英国",
+              "台湾",
+              "时期",
+              "国际"
+            ],
+            "representatives": [
+              "T0346",
+              "T0370",
+              "T0292"
+            ]
+          },
+          {
+            "id": 7,
+            "size": 29,
+            "by_provider": {
+              "OpenAlex": 20,
+              "NDLTD": 9
+            },
+            "top_features": [
+              "功能",
+              "执行",
+              "慢性",
+              "erp",
+              "应激",
+              "相关",
+              "拟南芥",
+              "蛋白"
+            ],
+            "representatives": [
+              "T0146",
+              "N0054",
+              "T0409"
+            ]
+          }
+        ]
+      },
+      "character": {
+        "dimensions": 28796,
+        "nnz": 41368,
+        "selected": {
+          "k": 9,
+          "inertia": 955.1801197132573,
+          "silhouette": 0.003946565137939597,
+          "calinski_harabasz": 2.3199823821407577,
+          "davies_bouldin": 12.026838718963957,
+          "min_cluster_size": 45,
+          "max_cluster_share": 0.3132036847492323,
+          "stability_mean_ari": 0.220575011321038,
+          "stability_min_ari": 0.1385222577149038,
+          "provider_ami": 0.1208782210721593,
+          "elapsed_seconds_all_seeds": 1.946,
+          "eligible": true,
+          "inertia_reduction_from_previous": 0.0012698934182741456
+        },
+        "any_eligible": true,
+        "minimum_cluster_size": 20,
+        "candidates": [
+          {
+            "k": 2,
+            "inertia": 968.2720185042768,
+            "silhouette": 0.0022948309494510936,
+            "calinski_harabasz": 5.258445339040184,
+            "davies_bouldin": 6.756485939098988,
+            "min_cluster_size": 67,
+            "max_cluster_share": 0.9314227226202662,
+            "stability_mean_ari": 0.8606443336045204,
+            "stability_min_ari": 0.6609033337940445,
+            "provider_ami": 0.08249841281330056,
+            "elapsed_seconds_all_seeds": 0.246,
+            "eligible": false,
+            "inertia_reduction_from_previous": null
+          },
+          {
+            "k": 3,
+            "inertia": 964.6039705544989,
+            "silhouette": 0.0028715462686633546,
+            "calinski_harabasz": 4.488402645317241,
+            "davies_bouldin": 6.92374661697001,
+            "min_cluster_size": 52,
+            "max_cluster_share": 0.8863868986693961,
+            "stability_mean_ari": 0.332320698997448,
+            "stability_min_ari": 0.16679470039201105,
+            "provider_ami": 0.12838105013260576,
+            "elapsed_seconds_all_seeds": 0.499,
+            "eligible": false,
+            "inertia_reduction_from_previous": 0.003788241196357289
+          },
+          {
+            "k": 4,
+            "inertia": 963.1785128025757,
+            "silhouette": 0.0029942584641693046,
+            "calinski_harabasz": 3.4736178455078863,
+            "davies_bouldin": 11.591040032463932,
+            "min_cluster_size": 49,
+            "max_cluster_share": 0.7656090071647902,
+            "stability_mean_ari": 0.41851441014150403,
+            "stability_min_ari": 0.24206379619076798,
+            "provider_ami": 0.12791723422369594,
+            "elapsed_seconds_all_seeds": 0.567,
+            "eligible": false,
+            "inertia_reduction_from_previous": 0.001477764756767262
+          },
+          {
+            "k": 5,
+            "inertia": 962.5197274753896,
+            "silhouette": 0.0028589201452702212,
+            "calinski_harabasz": 2.770635650314211,
+            "davies_bouldin": 13.820560709073145,
+            "min_cluster_size": 63,
+            "max_cluster_share": 0.4820880245649949,
+            "stability_mean_ari": 0.3858775262889974,
+            "stability_min_ari": 0.290644194560938,
+            "provider_ami": 0.1431351723001243,
+            "elapsed_seconds_all_seeds": 1.186,
+            "eligible": true,
+            "inertia_reduction_from_previous": 0.0006839701243638208
+          },
+          {
+            "k": 6,
+            "inertia": 959.5640544907861,
+            "silhouette": 0.0034055168312266387,
+            "calinski_harabasz": 2.8192281356402358,
+            "davies_bouldin": 13.067771806517294,
+            "min_cluster_size": 50,
+            "max_cluster_share": 0.4452405322415558,
+            "stability_mean_ari": 0.29374831143948854,
+            "stability_min_ari": 0.11474396788587715,
+            "provider_ami": 0.1403298177680931,
+            "elapsed_seconds_all_seeds": 1.333,
+            "eligible": true,
+            "inertia_reduction_from_previous": 0.0030707661362494114
+          },
+          {
+            "k": 7,
+            "inertia": 958.6434711240836,
+            "silhouette": 0.003307414028691792,
+            "calinski_harabasz": 2.5044391855043795,
+            "davies_bouldin": 12.261403007022567,
+            "min_cluster_size": 44,
+            "max_cluster_share": 0.5383828045035824,
+            "stability_mean_ari": 0.2524957953283291,
+            "stability_min_ari": 0.1677363596282738,
+            "provider_ami": 0.13244276902367327,
+            "elapsed_seconds_all_seeds": 1.547,
+            "eligible": true,
+            "inertia_reduction_from_previous": 0.0009593766694304451
+          },
+          {
+            "k": 8,
+            "inertia": 956.3946389705587,
+            "silhouette": 0.0037380270954437455,
+            "calinski_harabasz": 2.474987478841595,
+            "davies_bouldin": 12.550223057729818,
+            "min_cluster_size": 50,
+            "max_cluster_share": 0.30501535312180145,
+            "stability_mean_ari": 0.22395226013092256,
+            "stability_min_ari": 0.16568126558850785,
+            "provider_ami": 0.15817366079608625,
+            "elapsed_seconds_all_seeds": 1.786,
+            "eligible": true,
+            "inertia_reduction_from_previous": 0.0023458482963305736
+          },
+          {
+            "k": 9,
+            "inertia": 955.1801197132573,
+            "silhouette": 0.003946565137939597,
+            "calinski_harabasz": 2.3199823821407577,
+            "davies_bouldin": 12.026838718963957,
+            "min_cluster_size": 45,
+            "max_cluster_share": 0.3132036847492323,
+            "stability_mean_ari": 0.220575011321038,
+            "stability_min_ari": 0.1385222577149038,
+            "provider_ami": 0.1208782210721593,
+            "elapsed_seconds_all_seeds": 1.946,
+            "eligible": true,
+            "inertia_reduction_from_previous": 0.0012698934182741456
+          },
+          {
+            "k": 10,
+            "inertia": 953.8450454286586,
+            "silhouette": 0.003648004762095894,
+            "calinski_harabasz": 2.2133470632659913,
+            "davies_bouldin": 11.759159708053186,
+            "min_cluster_size": 33,
+            "max_cluster_share": 0.3060388945752303,
+            "stability_mean_ari": 0.25283404239117513,
+            "stability_min_ari": 0.19929170792652376,
+            "provider_ami": 0.11815816677494231,
+            "elapsed_seconds_all_seeds": 2.156,
+            "eligible": true,
+            "inertia_reduction_from_previous": 0.0013977199242792974
+          }
+        ],
+        "clusters": [
+          {
+            "id": 0,
+            "size": 306,
+            "by_provider": {
+              "OpenAlex": 157,
+              "NDLTD": 149
+            },
+            "top_features": [
+              "影响",
+              "分析",
+              "之影",
+              "之影响",
+              "的影响",
+              "的影",
+              "研究",
+              "应用"
+            ],
+            "representatives": [
+              "N0030",
+              "T0006",
+              "N0359"
+            ]
+          },
+          {
+            "id": 1,
+            "size": 60,
+            "by_provider": {
+              "OpenAlex": 10,
+              "NDLTD": 50
+            },
+            "top_features": [
+              "创作",
+              "中心",
+              "为中心",
+              "为中",
+              "利用",
+              "问题",
+              "研究",
+              "研究以"
+            ],
+            "representatives": [
+              "N0432",
+              "N0477",
+              "T0250"
+            ]
+          },
+          {
+            "id": 2,
+            "size": 50,
+            "by_provider": {
+              "OpenAlex": 32,
+              "NDLTD": 18
+            },
+            "top_features": [
+              "作用",
+              "关系",
+              "调节",
+              "的作",
+              "的作用",
+              "的关",
+              "的关系",
+              "作用及"
+            ],
+            "representatives": [
+              "T0152",
+              "T0077",
+              "T0109"
+            ]
+          },
+          {
+            "id": 3,
+            "size": 192,
+            "by_provider": {
+              "OpenAlex": 76,
+              "NDLTD": 116
+            },
+            "top_features": [
+              "研究",
+              "之研",
+              "之研究",
+              "技术",
+              "研究以",
+              "究以",
+              "国际",
+              "汉语"
+            ],
+            "representatives": [
+              "N0151",
+              "N0262",
+              "N0154"
+            ]
+          },
+          {
+            "id": 4,
+            "size": 49,
+            "by_provider": {
+              "OpenAlex": 49
+            },
+            "top_features": [
+              "19",
+              "研究1",
+              "究1",
+              "194",
+              "94",
+              "究19",
+              "91",
+              "95"
+            ],
+            "representatives": [
+              "T0252",
+              "T0065",
+              "T0482"
+            ]
+          },
+          {
+            "id": 5,
+            "size": 114,
+            "by_provider": {
+              "OpenAlex": 16,
+              "NDLTD": 98
+            },
+            "top_features": [
+              "探讨",
+              "为例",
+              "音乐",
+              "之探",
+              "之探讨",
+              "影响",
+              "探讨以",
+              "讨以"
+            ],
+            "representatives": [
+              "N0111",
+              "N0100",
+              "N0149"
+            ]
+          },
+          {
+            "id": 6,
+            "size": 65,
+            "by_provider": {
+              "OpenAlex": 62,
+              "NDLTD": 3
+            },
+            "top_features": [
+              "20",
+              "201",
+              "01",
+              "00",
+              "200",
+              "020",
+              "02",
+              "19"
+            ],
+            "representatives": [
+              "T0256",
+              "T0303",
+              "T0124"
+            ]
+          },
+          {
+            "id": 7,
+            "size": 45,
+            "by_provider": {
+              "OpenAlex": 10,
+              "NDLTD": 35
+            },
+            "top_features": [
+              "行动",
+              "动研",
+              "动研究",
+              "行动研",
+              "之行",
+              "之行动",
+              "年级",
+              "儿童"
+            ],
+            "representatives": [
+              "N0091",
+              "N0271",
+              "N0272"
+            ]
+          },
+          {
+            "id": 8,
+            "size": 96,
+            "by_provider": {
+              "OpenAlex": 85,
+              "NDLTD": 11
+            },
+            "top_features": [
+              "合成",
+              "催化",
+              "氧化",
+              "研究",
+              "的合",
+              "的合成",
+              "的研",
+              "的研究"
+            ],
+            "representatives": [
+              "T0091",
+              "T0045",
+              "T0186"
+            ]
+          }
+        ]
+      },
+      "cross_representation_ari": 0.07311432670791032
+    }
+  }
+}

@@ -37,6 +37,20 @@ def edit_similarity_from_distance(distance: int, left: str, right: str) -> float
     return 1.0 if longest == 0 else 1.0 - distance / longest
 
 
+def character_bigrams(text: str) -> frozenset[str]:
+    """Return distinct adjacent character pairs from already normalized text."""
+    if len(text) < 2:
+        return frozenset({text}) if text else frozenset()
+    return frozenset(text[index:index + 2] for index in range(len(text) - 1))
+
+
+def jaccard_similarity(left: frozenset[str], right: frozenset[str]) -> float:
+    """Set overlap, with identical empty sets defined as fully similar."""
+    overlap = len(left & right)
+    union_size = len(left) + len(right) - overlap
+    return overlap / union_size if union_size else 1.0
+
+
 def cosine_dense_naive(left: Sequence[float] | np.ndarray, right: Sequence[float] | np.ndarray) -> float:
     """Readable scalar cosine calculation; norms are intentionally not cached."""
     dot = 0.0
