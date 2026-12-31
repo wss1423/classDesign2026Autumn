@@ -37,7 +37,7 @@ def create_app(model_dir: Path | None = None, testing: bool = False) -> Flask:
     app.json.ensure_ascii = False
     app.config["TESTING"] = testing
     app.logger.disabled = True
-    model_path = Path(model_dir) if model_dir else MODELS / os.environ.get("TITLE_SIM_MODEL", "v1")
+    model_path = Path(model_dir) if model_dir else MODELS / os.environ.get("TITLE_SIM_MODEL", "v2")
     load_started = time.perf_counter()
     bundle = ModelBundle.load(model_path)
     service = TitleService(bundle)

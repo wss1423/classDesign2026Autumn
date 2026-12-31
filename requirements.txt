@@ -3,6 +3,7 @@ jieba==0.34
 joblib==1.5.2
 matplotlib==3.10.7
 numpy==2.2.6
+OpenCC==1.4.2
 rapidfuzz==4.0.1
 requests==2.32.5
 scikit-learn==1.7.2

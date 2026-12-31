@@ -67,3 +67,13 @@
 - **data/results/clustering_assignments.csv** 记录两个语料下的逐条归属，两种表示各有一列。
 - **data/processed/title_pair_review.csv** 记录 61 对题名的单次审阅标签及理由，编号可回查原始语料。
 - **data/results/similarity_audit.json** 记录分档审阅、长度基准和三种分数的分布统计。
+
+## V2 正式模型数据
+
+V2 在线模型由 scripts/train_v2.py 从 OpenAlex 497 条与 NDLTD 480 条原始题名组装，共 977 条。建模时对两边都执行 OpenCC t2s；输出 models/v2/titles.csv 保留原始题名 raw_title，同时保存规范化题名、来源 provider、学校或机构、学科、年份或学年度及簇标签。V2 内 OpenAlex 编号为 T0001…T0497，NDLTD 为 N0001…N0480。
+
+- **models/v2/metadata.json**：版本 v2、来源计数、OpenCC 口径、4069 维 TF-IDF、K=8、五种子稳定性、V2 阈值与数据血缘。
+- **data/results/v2/model_summary.json**：476776 对题名的余弦、编辑距离与编辑相似度分布。
+- **data/results/v2/top20_cosine_pairs.csv** 与 **top20_edit_pairs.csv**：V2 语料中的高分代表对。
+
+V1 的 models/v1 及 data/results 下原始结果继续保留，用于回滚和版本对照。

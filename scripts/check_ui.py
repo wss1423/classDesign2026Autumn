@@ -26,7 +26,7 @@ def main() -> int:
         page.on("console", lambda message: issues.append(f"console: {message.text}") if message.type == "error" else None)
         base_url = os.environ.get("TITLE_SIM_URL", "http://127.0.0.1:5000")
         page.goto(base_url, wait_until="networkidle")
-        page.wait_for_function("document.querySelector('#statTitles').textContent.includes('497')")
+        page.wait_for_function("document.querySelector('#statTitles').textContent.includes('977')")
         page.screenshot(path=OUT / "01_home.png", full_page=True)
 
         page.locator("#compareExample").click()
@@ -53,7 +53,7 @@ def main() -> int:
         page.locator("#tab-cluster").click()
         page.wait_for_function("document.querySelector('#clusterCards .cluster-card') !== null")
         page.wait_for_selector("#clusterChart canvas")
-        assert page.locator("#clusterCards .cluster-card").count() == 7
+        assert page.locator("#clusterCards .cluster-card").count() == 8
         page.wait_for_timeout(1000)
         cluster_text = page.locator("#clusterNarrative").text_content()
         page.screenshot(path=OUT / "04_clusters.png", full_page=True)
@@ -72,7 +72,7 @@ def main() -> int:
         "compare_metric_cards": compare_cards,
         "search_results": 10,
         "search_first_title": first_title,
-        "cluster_cards": 7,
+        "cluster_cards": 8,
         "cluster_narrative": cluster_text,
         "mobile_horizontal_overflow": overflow,
         "browser_issues": issues,

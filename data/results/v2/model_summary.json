@@ -1,0 +1,262 @@
+{
+  "model_version": "v2",
+  "title_count": 977,
+  "pair_count": 476776,
+  "cosine": {
+    "mean": 0.00272,
+    "std": 0.018435,
+    "min": 0.0,
+    "median": 0.0,
+    "p95": 0.0,
+    "p975": 0.046871,
+    "p99": 0.09558,
+    "max": 0.703664,
+    "zero_count": 462446,
+    "positive_count": 14330
+  },
+  "edit_similarity": {
+    "mean": 0.028571,
+    "std": 0.042007,
+    "min": 0.0,
+    "median": 0.0,
+    "p95": 0.111111,
+    "p975": 0.133333,
+    "p99": 0.166667,
+    "max": 0.909091,
+    "zero_count": 263875,
+    "positive_count": 212901
+  },
+  "edit_distance": {
+    "mean": 26.373926,
+    "std": 7.824558,
+    "min": 2.0,
+    "median": 25.0,
+    "p95": 42.0,
+    "p975": 45.0,
+    "p99": 51.0,
+    "max": 60.0,
+    "zero_count": 0,
+    "positive_count": 476776
+  },
+  "score_thresholds": {
+    "cosine": {
+      "high_min": 0.09558,
+      "medium_min": 0.046871
+    },
+    "edit": {
+      "high_min": 0.166667,
+      "medium_min": 0.133333
+    }
+  },
+  "top_pairs": {
+    "cosine": [
+      {
+        "title_id_a": "T0457",
+        "title_id_b": "T0459",
+        "score": 0.703664
+      },
+      {
+        "title_id_a": "T0098",
+        "title_id_b": "T0203",
+        "score": 0.693927
+      },
+      {
+        "title_id_a": "T0094",
+        "title_id_b": "T0462",
+        "score": 0.693056
+      },
+      {
+        "title_id_a": "T0006",
+        "title_id_b": "T0103",
+        "score": 0.68762
+      },
+      {
+        "title_id_a": "N0463",
+        "title_id_b": "N0466",
+        "score": 0.678764
+      },
+      {
+        "title_id_a": "T0402",
+        "title_id_b": "T0411",
+        "score": 0.668709
+      },
+      {
+        "title_id_a": "T0411",
+        "title_id_b": "T0448",
+        "score": 0.658657
+      },
+      {
+        "title_id_a": "T0239",
+        "title_id_b": "T0253",
+        "score": 0.654272
+      },
+      {
+        "title_id_a": "T0110",
+        "title_id_b": "T0208",
+        "score": 0.646549
+      },
+      {
+        "title_id_a": "T0176",
+        "title_id_b": "T0367",
+        "score": 0.645691
+      },
+      {
+        "title_id_a": "T0245",
+        "title_id_b": "T0296",
+        "score": 0.64564
+      },
+      {
+        "title_id_a": "T0346",
+        "title_id_b": "T0370",
+        "score": 0.640621
+      },
+      {
+        "title_id_a": "T0343",
+        "title_id_b": "T0448",
+        "score": 0.620165
+      },
+      {
+        "title_id_a": "T0012",
+        "title_id_b": "T0079",
+        "score": 0.596517
+      },
+      {
+        "title_id_a": "T0343",
+        "title_id_b": "T0411",
+        "score": 0.584812
+      },
+      {
+        "title_id_a": "T0097",
+        "title_id_b": "T0252",
+        "score": 0.569034
+      },
+      {
+        "title_id_a": "N0072",
+        "title_id_b": "N0100",
+        "score": 0.561441
+      },
+      {
+        "title_id_a": "T0037",
+        "title_id_b": "T0105",
+        "score": 0.557365
+      },
+      {
+        "title_id_a": "T0065",
+        "title_id_b": "T0085",
+        "score": 0.547776
+      },
+      {
+        "title_id_a": "T0064",
+        "title_id_b": "T0300",
+        "score": 0.547249
+      }
+    ],
+    "edit": [
+      {
+        "title_id_a": "T0343",
+        "title_id_b": "T0448",
+        "score": 0.909091
+      },
+      {
+        "title_id_a": "T0402",
+        "title_id_b": "T0411",
+        "score": 0.73913
+      },
+      {
+        "title_id_a": "T0411",
+        "title_id_b": "T0448",
+        "score": 0.695652
+      },
+      {
+        "title_id_a": "T0245",
+        "title_id_b": "T0296",
+        "score": 0.666667
+      },
+      {
+        "title_id_a": "T0311",
+        "title_id_b": "T0463",
+        "score": 0.666667
+      },
+      {
+        "title_id_a": "T0110",
+        "title_id_b": "T0208",
+        "score": 0.652174
+      },
+      {
+        "title_id_a": "T0343",
+        "title_id_b": "T0411",
+        "score": 0.652174
+      },
+      {
+        "title_id_a": "T0110",
+        "title_id_b": "T0266",
+        "score": 0.62963
+      },
+      {
+        "title_id_a": "T0054",
+        "title_id_b": "T0392",
+        "score": 0.619048
+      },
+      {
+        "title_id_a": "T0059",
+        "title_id_b": "T0407",
+        "score": 0.608696
+      },
+      {
+        "title_id_a": "N0143",
+        "title_id_b": "N0180",
+        "score": 0.6
+      },
+      {
+        "title_id_a": "T0237",
+        "title_id_b": "T0371",
+        "score": 0.578947
+      },
+      {
+        "title_id_a": "T0054",
+        "title_id_b": "T0060",
+        "score": 0.571429
+      },
+      {
+        "title_id_a": "T0065",
+        "title_id_b": "T0085",
+        "score": 0.571429
+      },
+      {
+        "title_id_a": "N0072",
+        "title_id_b": "N0073",
+        "score": 0.5625
+      },
+      {
+        "title_id_a": "T0098",
+        "title_id_b": "T0203",
+        "score": 0.552632
+      },
+      {
+        "title_id_a": "T0183",
+        "title_id_b": "T0431",
+        "score": 0.545455
+      },
+      {
+        "title_id_a": "T0239",
+        "title_id_b": "T0253",
+        "score": 0.545455
+      },
+      {
+        "title_id_a": "T0457",
+        "title_id_b": "T0459",
+        "score": 0.538462
+      },
+      {
+        "title_id_a": "N0463",
+        "title_id_b": "N0466",
+        "score": 0.533333
+      }
+    ]
+  },
+  "training_ms": {
+    "cosine_ms": 7.08,
+    "edit_ms": 368.37,
+    "total_ms": 3259.87
+  }
+}

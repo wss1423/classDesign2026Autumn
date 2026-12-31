@@ -1,0 +1,374 @@
+{
+  "model_version": "v2",
+  "created_at_utc": "2026-12-31T02:21:31.712953+00:00",
+  "title_count": 977,
+  "pair_count": 476776,
+  "provider_counts": {
+    "OpenAlex": 497,
+    "NDLTD": 480
+  },
+  "task": "unsupervised_title_similarity_and_clustering",
+  "preprocessing": {
+    "traditional_to_simplified": true,
+    "opencc_package_version": "1.4.2",
+    "tfidf_document": "OpenCC t2s, NFKC/casefold, jieba tokens, stopword removal, joined by spaces",
+    "edit_text": "OpenCC t2s, NFKC, casefold, keep alphanumeric characters",
+    "stopword_count": 814,
+    "empty_token_documents": 0
+  },
+  "tfidf": {
+    "analyzer": "word",
+    "vocabulary_size": 4069,
+    "nnz": 7468,
+    "density": 0.00187855,
+    "ngram_range": [
+      1,
+      1
+    ],
+    "norm": "l2"
+  },
+  "clustering": {
+    "algorithm": "KMeans (unsupervised)",
+    "representation": "word",
+    "k": 8,
+    "inertia": 954.017984,
+    "silhouette_euclidean": 0.004754,
+    "seed": 42,
+    "n_init": 20,
+    "selection": "Validated expanded word pipeline: eligible K=2..10, maximize silhouette, then seed stability, then smaller K.",
+    "minimum_cluster_size": 20,
+    "eligible": true,
+    "stability_seeds": [
+      42,
+      7,
+      19,
+      73,
+      109
+    ],
+    "stability_mean_ari": 0.346466,
+    "stability_min_ari": 0.262185,
+    "calinski_harabasz": 2.804354,
+    "davies_bouldin": 7.981929,
+    "cluster_sizes": {
+      "0": 678,
+      "1": 44,
+      "2": 82,
+      "3": 37,
+      "4": 54,
+      "5": 29,
+      "6": 24,
+      "7": 29
+    },
+    "cluster_top_terms": {
+      "0": [
+        "台湾",
+        "行为",
+        "学习",
+        "教学",
+        "发展",
+        "自我",
+        "运用",
+        "表达",
+        "氧化",
+        "甘肃省",
+        "健康",
+        "技术"
+      ],
+      "1": [
+        "特征",
+        "中国",
+        "变化",
+        "时空",
+        "欧亚大陆",
+        "近",
+        "主要",
+        "青藏高原",
+        "流域",
+        "呼吸",
+        "变迁",
+        "土壤"
+      ],
+      "2": [
+        "为例",
+        "设计",
+        "公司",
+        "概念",
+        "系统",
+        "资料",
+        "扩张",
+        "纪录",
+        "空间",
+        "策略",
+        "汉语",
+        "产业"
+      ],
+      "3": [
+        "合成",
+        "取代",
+        "全",
+        "衍生物",
+        "催化",
+        "吡啶",
+        "产物",
+        "天然",
+        "三唑",
+        "铜",
+        "骨架",
+        "城关区"
+      ],
+      "4": [
+        "创作",
+        "中心",
+        "利用",
+        "论述",
+        "法",
+        "智慧",
+        "网路",
+        "为例",
+        "pi",
+        "相关",
+        "集体",
+        "水墨"
+      ],
+      "5": [
+        "相关性",
+        "工作",
+        "压力",
+        "源",
+        "防疫",
+        "保单",
+        "争议",
+        "支持",
+        "护理",
+        "人员",
+        "北京",
+        "调节"
+      ],
+      "6": [
+        "美国",
+        "政策",
+        "演变",
+        "伊朗",
+        "英国",
+        "台湾",
+        "时期",
+        "国际",
+        "安哥拉",
+        "沙特阿拉伯",
+        "环保",
+        "土耳其"
+      ],
+      "7": [
+        "功能",
+        "执行",
+        "慢性",
+        "erp",
+        "应激",
+        "相关",
+        "拟南芥",
+        "蛋白",
+        "基因",
+        "肾脏病",
+        "保护",
+        "水稻"
+      ]
+    },
+    "candidate_metrics": [
+      {
+        "k": 2,
+        "inertia": 968.904557918141,
+        "silhouette": 0.0027734790885508547,
+        "calinski_harabasz": 4.468325618564149,
+        "davies_bouldin": 5.321646476485324,
+        "min_cluster_size": 35,
+        "max_cluster_share": 0.9641760491299898,
+        "stability_mean_ari": 0.5394609324722817,
+        "stability_min_ari": -0.03027384902857374,
+        "provider_ami": 0.03880075475307092,
+        "elapsed_seconds_all_seeds": 0.106,
+        "eligible": false,
+        "inertia_reduction_from_previous": null
+      },
+      {
+        "k": 3,
+        "inertia": 965.9958421271193,
+        "silhouette": 0.0025238471405922753,
+        "calinski_harabasz": 3.7050003403496587,
+        "davies_bouldin": 6.570026400481048,
+        "min_cluster_size": 35,
+        "max_cluster_share": 0.9222108495394064,
+        "stability_mean_ari": 0.5427958042292973,
+        "stability_min_ari": 0.45463109611279456,
+        "provider_ami": 0.03124787437931771,
+        "elapsed_seconds_all_seeds": 0.141,
+        "eligible": false,
+        "inertia_reduction_from_previous": 0.003002066372018681
+      },
+      {
+        "k": 4,
+        "inertia": 963.1729984275397,
+        "silhouette": 0.0030797465173060482,
+        "calinski_harabasz": 3.4252440205248518,
+        "davies_bouldin": 7.690902481465206,
+        "min_cluster_size": 35,
+        "max_cluster_share": 0.8526100307062436,
+        "stability_mean_ari": 0.405902796026582,
+        "stability_min_ari": 0.2229539332147863,
+        "provider_ami": 0.09118505855433355,
+        "elapsed_seconds_all_seeds": 0.182,
+        "eligible": false,
+        "inertia_reduction_from_previous": 0.002922211024597907
+      },
+      {
+        "k": 5,
+        "inertia": 961.6128023955962,
+        "silhouette": 0.003109670059361056,
+        "calinski_harabasz": 2.9647188101872817,
+        "davies_bouldin": 7.180260705640935,
+        "min_cluster_size": 27,
+        "max_cluster_share": 0.8618219037871033,
+        "stability_mean_ari": 0.2937045723878945,
+        "stability_min_ari": 0.17749200387333172,
+        "provider_ami": 0.03100001849747632,
+        "elapsed_seconds_all_seeds": 0.213,
+        "eligible": false,
+        "inertia_reduction_from_previous": 0.0016198502600162895
+      },
+      {
+        "k": 6,
+        "inertia": 958.5777470641909,
+        "silhouette": 0.003730812874066321,
+        "calinski_harabasz": 2.99171410516811,
+        "davies_bouldin": 8.686154125880607,
+        "min_cluster_size": 24,
+        "max_cluster_share": 0.7185261003070624,
+        "stability_mean_ari": 0.21465856165039274,
+        "stability_min_ari": 0.11110514820887578,
+        "provider_ami": 0.07235986533103596,
+        "elapsed_seconds_all_seeds": 0.265,
+        "eligible": true,
+        "inertia_reduction_from_previous": 0.003156213523618079
+      },
+      {
+        "k": 7,
+        "inertia": 957.5269305494257,
+        "silhouette": 0.0033187655792641605,
+        "calinski_harabasz": 2.6706781748678856,
+        "davies_bouldin": 7.955258125212171,
+        "min_cluster_size": 21,
+        "max_cluster_share": 0.7604912998976459,
+        "stability_mean_ari": 0.2554338542474159,
+        "stability_min_ari": 0.1370170042695383,
+        "provider_ami": 0.06788347433669518,
+        "elapsed_seconds_all_seeds": 0.305,
+        "eligible": false,
+        "inertia_reduction_from_previous": 0.0010962246077415151
+      },
+      {
+        "k": 8,
+        "inertia": 954.0179844833472,
+        "silhouette": 0.004753998398479012,
+        "calinski_harabasz": 2.80435389749007,
+        "davies_bouldin": 7.9819289003749905,
+        "min_cluster_size": 24,
+        "max_cluster_share": 0.6939611054247697,
+        "stability_mean_ari": 0.3464662103405432,
+        "stability_min_ari": 0.2621845192652351,
+        "provider_ami": 0.06242785755815748,
+        "elapsed_seconds_all_seeds": 0.346,
+        "eligible": true,
+        "inertia_reduction_from_previous": 0.0036645925604047056
+      },
+      {
+        "k": 9,
+        "inertia": 950.9930066410526,
+        "silhouette": 0.005187659943154667,
+        "calinski_harabasz": 2.8439588681794747,
+        "davies_bouldin": 7.271040811624662,
+        "min_cluster_size": 16,
+        "max_cluster_share": 0.6970317297850563,
+        "stability_mean_ari": 0.33439124724139185,
+        "stability_min_ari": 0.1587687782162397,
+        "provider_ami": 0.06934083861376603,
+        "elapsed_seconds_all_seeds": 0.388,
+        "eligible": false,
+        "inertia_reduction_from_previous": 0.003170776538277475
+      },
+      {
+        "k": 10,
+        "inertia": 949.8750521386596,
+        "silhouette": 0.0051913671712224135,
+        "calinski_harabasz": 2.6547807488666373,
+        "davies_bouldin": 7.402396348841021,
+        "min_cluster_size": 16,
+        "max_cluster_share": 0.6622313203684749,
+        "stability_mean_ari": 0.28060542360965535,
+        "stability_min_ari": 0.17477114454175308,
+        "provider_ami": 0.06720003058162075,
+        "elapsed_seconds_all_seeds": 0.421,
+        "eligible": false,
+        "inertia_reduction_from_previous": 0.0011755654295941176
+      }
+    ],
+    "comparison_protocol": {
+      "scikit_learn_version": "1.7.2",
+      "seeds": [
+        42,
+        7,
+        19,
+        73,
+        109
+      ],
+      "k_values": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "n_init_per_seed": 20,
+      "max_cluster_share": 0.75,
+      "selection": "Eligible if min size >= max(8, ceil(2% of titles)) and max share <= 75%. Maximize Euclidean silhouette, then mean seed ARI, then prefer smaller K. If no K is eligible, keep the best silhouette as a flagged diagnostic.",
+      "comparison": "L2-normalized TF-IDF. OpenCC t2s on both pipelines for expanded corpus only. Word unigrams use jieba and stopwords. Character 2–3 grams use normalized alphanumeric text."
+    }
+  },
+  "score_thresholds": {
+    "cosine": {
+      "high_min": 0.09558,
+      "medium_min": 0.046871
+    },
+    "edit": {
+      "high_min": 0.166667,
+      "medium_min": 0.133333
+    }
+  },
+  "score_bands": {
+    "high": "score >= high_min (top 1% of V2 corpus pairs)",
+    "medium": "medium_min <= score < high_min (top 2.5% threshold)",
+    "low": "score below medium_min"
+  },
+  "projection": {
+    "method": "TruncatedSVD",
+    "components": 2,
+    "explained_variance_ratio": [
+      0.00274712,
+      0.004605
+    ],
+    "note": "For display only; clustering uses original TF-IDF vectors."
+  },
+  "training": {
+    "cosine_ms": 7.08,
+    "edit_ms": 368.37,
+    "total_ms": 3259.87
+  },
+  "lineage": {
+    "baseline_titles": 497,
+    "baseline_model": "v1",
+    "supplement_titles": 480,
+    "supplement_source": "data/raw/ndltd_sample.csv"
+  }
+}

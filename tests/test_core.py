@@ -84,6 +84,22 @@ def test_saved_artifact_counts_and_metadata() -> None:
     assert len({row["title_id"] for row in bundle.titles}) == 497
 
 
+def test_v2_artifact_is_expanded_word_model() -> None:
+    bundle = ModelBundle.load(ROOT / "models" / "v2")
+    meta = bundle.metadata
+    assert bundle.version == "v2"
+    assert len(bundle.titles) == meta["title_count"] == 977
+    assert meta["pair_count"] == 977 * 976 // 2 == 476776
+    assert meta["provider_counts"] == {"OpenAlex": 497, "NDLTD": 480}
+    assert bundle.title_matrix.shape == (977, 4069)
+    assert meta["preprocessing"]["traditional_to_simplified"] is True
+    assert meta["clustering"]["k"] == 8
+    assert meta["clustering"]["silhouette_euclidean"] == pytest.approx(0.004754, abs=1e-6)
+    assert sum(meta["clustering"]["cluster_sizes"].values()) == 977
+    assert len(bundle.coordinates) == 977
+    assert len({row["title_id"] for row in bundle.titles}) == 977
+
+
 def test_processed_outputs_are_valid() -> None:
     titles = list(__import__("csv").DictReader((ROOT / "data" / "processed" / "titles.csv").open(encoding="utf-8-sig", newline="")))
     summary = json.loads((ROOT / "data" / "processed" / "data_summary.json").read_text(encoding="utf-8"))

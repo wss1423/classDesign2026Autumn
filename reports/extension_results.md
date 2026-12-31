@@ -26,7 +26,11 @@
 - **扩展语料**。最大簇占比从 69.4% 降到 31.3%，跨种子平均 ARI 从 0.346 降到 0.221，CH 从 2.80 降到 2.32，DB 从 7.98 升到 12.03。固定 K=8 或 K=9 时，扩展语料上也能观察到字符分布更均匀、DB 更高、稳定性更低。两种表示的分区 ARI 为 0.073。
 - **人工查看中心特征**。字符簇能找到“合成”“催化”等专业片段，也有以“之研究”“之探”“201”等套语和年份为主的簇。扩展集上，分区和数据提供方的调整互信息从词级的 0.062 升到字符级的 0.121，提示需要留意来源措辞。提供方只反映题录出处。
 
-两项实验中字符表示都分散了最大簇，轮廓系数仍接近零，跨种子的分区一致性也下降。在线图谱采用已经发布的 v1 词级 K=7 模型；上面比较的是统一稀疏拟合、重新筛选 K 后的实验配置。机器输出和逐条题名编号可用于复查。[K 扫描结果](../data/results/clustering_comparison.json) · [逐条簇归属](../data/results/clustering_assignments.csv)
+两项实验中字符表示都分散了最大簇，轮廓系数仍接近零，跨种子的分区一致性也下降。最终将扩展语料上验证过的词级 K=8 配置封装为 models/v2，并设为在线默认；train_v2.py 会核对惯性与轮廓系数和本对照一致。V1 的 models/v1 保留回滚，字符级仍为实验对照。机器输出和逐条题名编号可用于复查。[K 扫描结果](../data/results/clustering_comparison.json) · [逐条簇归属](../data/results/clustering_assignments.csv)
+
+## V2 产物核对
+
+models/v2 使用 977 条题名与 OpenCC t2s，词级 TF-IDF 为 977×4069、7468 个非零项。种子 42 的 K-means 分为 8 簇，规模为 678、44、82、37、54、29、24、29；惯性 954.017984，轮廓系数 0.004754，五种子平均 ARI 0.346。V2 自身 476776 对的余弦 P99/P97.5 下限为 0.095580/0.046871，编辑相似度下限为 0.166667/0.133333。Flask 健康接口返回 v2，相似检索与聚类图谱使用 977 条语料；V1 可通过 TITLE_SIM_MODEL=v1 回滚。详细统计见 data/results/v2/model_summary.json。
 
 ![扩展语料的轮廓系数、最大簇占比、DB 指数与跨种子平均 ARI](figures/07_clustering_representation_comparison.png)
 
@@ -60,5 +64,7 @@
     python scripts/compare_clustering.py
     python scripts/audit_similarity.py
     python scripts/generate_report_assets.py --clustering-comparison
+    python scripts/train_v2.py
+    python scripts/generate_v2_figures.py
 
 可用 `python scripts/audit_similarity.py --review-sheet review.csv` 生成去掉分数的审阅清单。聚类指标、阈值计数和汇总由保存的语料与审阅标签计算，计时会随运行环境波动。

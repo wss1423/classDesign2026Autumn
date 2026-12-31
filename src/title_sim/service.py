@@ -7,6 +7,7 @@ import time
 from typing import Any
 
 import numpy as np
+from opencc import OpenCC
 
 from .artifacts import ModelBundle
 from .preprocess import TextProcessor, normalize_for_edit, tokens_to_document
@@ -22,12 +23,17 @@ class TitleService:
         self.bundle = bundle
         self.processor = TextProcessor(set(bundle.stopwords))
         self.vocabulary = frozenset(bundle.vectorizer.vocabulary_.keys())
-        self.edit_texts = [normalize_for_edit(row["raw_title"]) for row in bundle.titles]
+        preprocessing = bundle.metadata.get("preprocessing", {})
+        self.converter = OpenCC("t2s") if preprocessing.get("traditional_to_simplified") else None
+        self.edit_texts = [normalize_for_edit(self._canonical(row["raw_title"])) for row in bundle.titles]
         self.title_bigrams = [character_bigrams(text) for text in self.edit_texts]
+
+    def _canonical(self, title: str) -> str:
+        return self.converter.convert(title) if self.converter is not None else title
 
     def _prepare(self, raw_title: str, request_id: str, label: str) -> dict[str, Any]:
         started = time.perf_counter()
-        processed = self.processor.process(raw_title)
+        processed = self.processor.process(self._canonical(raw_title))
         known = sum(token in self.vocabulary for token in processed.tokens)
         coverage = known / len(processed.tokens) if processed.tokens else 0.0
         vector = self.bundle.vectorizer.transform([tokens_to_document(processed.tokens)])
@@ -152,6 +158,9 @@ class TitleService:
         meta = self.bundle.metadata
         return {
             "model_version": self.bundle.version, "title_count": meta["title_count"], "pair_count": meta["pair_count"],
+            "provider_counts": meta.get("provider_counts", {"OpenAlex": meta["title_count"]}),
+            "representation": meta["clustering"].get("representation", "word"),
+            "traditional_to_simplified": bool(meta.get("preprocessing", {}).get("traditional_to_simplified", False)),
             "vocabulary_size": meta["tfidf"]["vocabulary_size"], "density": meta["tfidf"]["density"],
             "k": meta["clustering"]["k"], "silhouette": meta["clustering"]["silhouette_euclidean"],
             "cluster_sizes": meta["clustering"]["cluster_sizes"], "cluster_top_terms": meta["clustering"]["cluster_top_terms"],
