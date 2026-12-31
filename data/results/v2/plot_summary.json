@@ -1,0 +1,25 @@
+{
+  "model_version": "v2",
+  "pair_count": 476776,
+  "cosine": {
+    "mean": 0.0027203393986168782,
+    "max": 0.7036640248228436,
+    "nonzero": 14330,
+    "nonzero_mean": 0.09050890000802235
+  },
+  "edit_similarity": {
+    "mean": 0.028570918224650747,
+    "max": 0.9090909090909091,
+    "nonzero": 212901,
+    "nonzero_mean": 0.06398245244257228
+  },
+  "jaccard": {
+    "mean": 0.007833361758510191,
+    "max": 0.7083333333333334,
+    "nonzero": 122977,
+    "nonzero_mean": 0.030369572243390666
+  },
+  "spearman_cosine_vs_edit": 0.1682453561854923,
+  "cosine_vs_jaccard": 0.29411382850533546,
+  "edit_vs_jaccard": 0.517983067749841
+}
